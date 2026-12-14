@@ -136,7 +136,10 @@ const MODELS = {
       if (!lead.paused) { vids.forEach((v) => v.pause()); return; }
       if (lead.currentTime >= end() - 0.05) seek(0); else seek(lead.currentTime);
       vids.forEach((v) => { v.preload = "auto"; });
-      const ready = () => vids.every((v) => v.readyState >= 3);
+      // The inputs (the guide) are small files the others are timed against: they must be loaded to the end, or
+      // they stall a second in, waiting for a connection behind the heavier takes (the bucket serves HTTP/1.1).
+      const whole = (v) => v.buffered.length > 0 && v.buffered.end(v.buffered.length - 1) >= (v.duration || Infinity) - 0.25;
+      const ready = () => vids.every((v, i) => v.readyState >= 3 && (!clips[i].input || whole(v)));
       if (ready()) { startAll(); return; }
       const since = Date.now();
       pp.setAttribute("aria-busy", "true");
