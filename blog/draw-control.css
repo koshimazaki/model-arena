@@ -103,3 +103,12 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .ct-val small { display: block; margin-left: 0; }
   .ct-tip { max-width: 220px; white-space: normal; }
 }
+
+/* A take not run yet: an empty tile the size of a clip, and a reserved line for a longer take. */
+.clip.slot .frame { display: grid; place-items: center; background: var(--card); border: 1px dashed var(--border); }
+.slot-in { display: grid; gap: 6px; justify-items: center; padding: 12px; text-align: center; font-size: 13px; color: var(--muted-foreground); }
+.slot-in code { background: none; padding: 0; font-size: 11px; color: var(--dc-dim); overflow-wrap: anywhere; }
+.slot-line { margin: 14px 0 0; padding: 12px 14px; border: 1px dashed var(--border); border-radius: var(--radius); font-size: 13px; color: var(--muted-foreground); }
+.slot-line b { color: var(--foreground); font-weight: 600; }
+/* The two-column Kling table fits a phone without scrolling. */
+.facts[data-rows="tries"] table { min-width: 0; }

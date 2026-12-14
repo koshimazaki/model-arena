@@ -30,6 +30,7 @@ const MODELS = {
   "flux-3-i2v": { name: "FLUX 3 Video", air: "black-forest-labs:flux-3" },
   "flux-3-1-video": { name: "FLUX 3.1 Video", air: "bfl:flux@3.1-video" },
   "happywan": { name: "HappyWan", air: "alibaba:happywan@0" },
+  "kling-4-5-preview": { name: "Kling V4.5 Preview", air: "klingai:kling-video@4.5-preview" },
 };
 
 (() => {
@@ -83,7 +84,8 @@ const MODELS = {
   const EXPAND = () => icon("m15 15 6 6M15 9l6-6M21 16v5h-5M21 8V3h-5M3 16v5h5M3 21l6-6M3 8V3h5M9 9 3 3");
   const CLOSE = () => icon("M6 6l12 12M18 6 6 18");
   const SCENE_NAMES = { moto: "Brief 1 · motocross", sheet: "Brief 2 · character sheet", runner: "Brief 3 · runner", guide: "Draw Control · flying car",
-    "guide-runner": "Draw Control · runner in New York", "guide-skater": "Draw Control · anime skateboarder", "guide-forklift": "Draw Control · factory forklift" };
+    "guide-runner": "Draw Control · runner in New York", "guide-skater": "Draw Control · anime skateboarder", "guide-forklift": "Draw Control · factory forklift",
+    "kling-guide": "Kling · flying car", "kling-guide-skater": "Kling · anime skateboarder", "kling-guide-runner": "Kling · runner in New York" };
 
   // The page plays light web copies; Full view loads the originals as generated
   // (full/ under the clip base), only for the scene it opens. Clips come from the
@@ -234,9 +236,11 @@ const MODELS = {
 
   function player(el) {
     const all = CLIPS.filter((c) => c.scene === el.dataset.scene && c.role === el.dataset.role);
-    // A run that produced no clip (moderation) is a card under the player, never a video.
-    const clips = all.filter((c) => !c.blocked);
+    // A run that produced no clip (moderation) is a card under the player, never a video. A take not run
+    // yet (pending) is an empty tile in the grid, the same size as the clips, outside the clock.
+    const clips = all.filter((c) => !c.blocked && !c.pending);
     const blocked = all.filter((c) => c.blocked);
+    const pending = all.filter((c) => c.pending);
     if (!clips.length) return;
     // Prompts are marked against the scene's first prompt (inputs such as a guide carry none), or with
     // data-base="shortest" against its shortest: the plain shot description, where models added lines to it.
@@ -255,6 +259,13 @@ const MODELS = {
       : null;
     const cards = blocked.map((c) =>
       h("div", { class: "blocked" }, h("b", {}, name(c)), h("span", {}, " · no clip"), h("p", {}, c.blocked)));
+    if (pending.length) {
+      const [row] = g.nodes;
+      row.className = `clips n${clips.length + pending.length}`;
+      row.append(...pending.map((c) => h("figure", { class: "clip slot" },
+        h("div", { class: "frame" }, h("div", { class: "slot-in" }, h("span", {}, c.pending), MODELS[c.model]?.air ? h("code", {}, MODELS[c.model].air) : null)),
+        h("figcaption", {}, h("b", {}, c.label || name(c))))));
+    }
     el.replaceChildren(h("div", { class: "views" }, only, full), ...g.nodes, ...cards);
   }
 
@@ -265,16 +276,19 @@ const MODELS = {
   function facts(el) {
     // Inputs (the drawing, the guide) have no facts of their own: models only.
     const clips = CLIPS.filter((c) => c.scene === el.dataset.scene && c.role === "main" && !c.blocked && !c.input);
-    const row = (label, f) => h("tr", {}, h("th", {}, label), clips.map((c) => h("td", {}, f(c))));
+    // A take not run yet reads "waiting" in every row.
+    const row = (label, f) => h("tr", {}, h("th", {}, label), clips.map((c) => h("td", {}, c.pending ? h("span", { class: "nr" }, "waiting") : f(c))));
     // Input mode only where a brief mixes them (brief 3); briefs 1 and 2 are all text to video.
     const mode = clips.some((c) => c.mode) ? [row("Input", (c) => c.mode || "text to video")] : [];
     // Draw Control takes (data-rows="take"): one take each, cost per take as returned, no frame rate or sound measured.
-    const rows = el.dataset.rows === "take" ? [
+    // data-rows="tries" adds the number of takes tried.
+    const rows = el.dataset.rows === "take" || el.dataset.rows === "tries" ? [
       row("Take", (c) => or(c.take, (v) => v)),
       row("Length", (c) => or(c.dur, (v) => `${v} s`)),
       row("Resolution", (c) => or(c.res, (v) => v)),
       row("Cost per take", (c) => or(c.cost, (v) => `$${v.toFixed(2)}`)),
       row("Time to result", (c) => or(c.secs, (v) => `≈ ${mins(v)}`)),
+      ...(el.dataset.rows === "tries" ? [row("Tries", (c) => or(c.tries, (v) => v))] : []),
     ] : [
       ...mode,
       row("Duration", (c) => or(c.dur, (v) => `${v.toFixed(2)} s`)),

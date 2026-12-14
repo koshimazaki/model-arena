@@ -38,3 +38,18 @@ window.DRAW_CONTROL_CLIPS = [
   {"scene": "guide-forklift", "role": "main", "id": "archive-cba0b6ba", "model": "runware-seedance-2-5", "src": "https://pub-a43ab278435c48f28b76e8ecc0307ccd.r2.dev/draw-control/takes/archive-cba0b6ba.mp4", "poster": "media/archive-cba0b6ba.jpg", "take": "Archive", "res": "1280×720 (file)", "cost": null, "secs": null, "dur": 12},
   {"scene": "guide-forklift", "role": "main", "id": "r2-forklift-minimax-1", "model": "runware-h3", "src": "https://pub-a43ab278435c48f28b76e8ecc0307ccd.r2.dev/draw-control/takes/r2-forklift-minimax-1.mp4", "poster": "media/r2-forklift-minimax-1.jpg", "take": "Round 2 · 1 · 1440p", "res": "2560×1440 (request)", "cost": 3.38, "secs": null, "dur": 14.4, "review": "Keeps the wheel close-up and pillar passes. The high factory view arrives around 11 s, later than the guide’s rise.", "prompt": "an industrial forklift carrying a pallet, yellow and black (the orange figure; white marks its front), a car factory floor, the grey blocks are its steel pillars and machines, car bodies on the line, robot arms, overhead lights, close on its front wheel as it drives along, then alongside it as it passes behind the factory pillars and between the stations, a bump over a floor plate in a gap, then a high view of the whole factory floor\n\nUse the first image for the subject and the second image for the setting. Follow the reference video camera, subject trajectory and timing. Preserve its original embedded music. Hold the final high view for the remaining time."},
 ];
+
+// Kling V4.5 Preview against Kling VIDEO 4.0 (draw-control.html#kling), on three scenes: the same guide,
+// the Kling VIDEO 4.0 comparison take above, and an empty slot (pending) until a 4.5 Preview take exists.
+// tries: takes of that model and scene in the Draw Control gallery (a lower bound).
+(() => {
+  const all = window.DRAW_CONTROL_CLIPS;
+  const TRIES = { "guide": "1 in the gallery", "guide-skater": "2 in the gallery", "guide-runner": "1 in the gallery" };
+  for (const from of ["guide", "guide-skater", "guide-runner"]) {
+    const scene = `kling-${from}`;
+    const guide = all.find((c) => c.scene === from && c.model === "draw-control-guide");
+    const k4 = all.find((c) => c.scene === from && c.model === "runware-kling-4");
+    all.push({ ...guide, scene }, { ...k4, scene, tries: TRIES[from] },
+      { scene, role: "main", id: `${scene}-k45`, model: "kling-4-5-preview", pending: "Waiting for the first take" });
+  }
+})();
