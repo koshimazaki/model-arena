@@ -123,10 +123,22 @@ const MODELS = {
     // The scrub bar and the clock take the clips' real length once it is known (10 s until then).
     const fit = () => { range.max = String(end()); t.textContent = `${clock(lead.currentTime)} / ${clock(end())}`; };
     vids.forEach((v) => (v.readyState >= 1 ? fit() : v.addEventListener("loadedmetadata", fit, { once: true })));
+    // Play starts every clip at the same moment. On a first visit the clips are still loading, so Play
+    // waits until each one can play (20 s at most, then starts with what there is), and a second
+    // press while it waits cancels.
+    let waiting = 0;
+    const stopWaiting = () => { clearInterval(waiting); waiting = 0; pp.removeAttribute("aria-busy"); };
+    const startAll = () => { stopWaiting(); vids.forEach((v) => v.play().catch(() => {})); };
     pp.addEventListener("click", () => {
+      if (waiting) { stopWaiting(); return; }
       if (!lead.paused) { vids.forEach((v) => v.pause()); return; }
       if (lead.currentTime >= end() - 0.05) seek(0); else seek(lead.currentTime);
-      vids.forEach((v) => v.play().catch(() => {}));
+      vids.forEach((v) => { v.preload = "auto"; });
+      const ready = () => vids.every((v) => v.readyState >= 3);
+      if (ready()) { startAll(); return; }
+      const since = Date.now();
+      pp.setAttribute("aria-busy", "true");
+      waiting = setInterval(() => { if (ready() || Date.now() - since > 20000) startAll(); }, 150);
     });
     // The line fills green up to the playhead.
     const fill = (x) => range.style.setProperty("--p", `${Math.min(100, (x / end()) * 100)}%`);

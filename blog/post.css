@@ -205,3 +205,8 @@ dialog.imgbox .imgbar { display: flex; justify-content: space-between; align-ite
 .col .tool dl { font-size: 13px; gap: 6px 10px; }
 @media (max-width: 760px) { .tools, .col .tools { grid-template-columns: 1fr; } }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 24px 0; }
+
+/* Play is waiting for the clips to load: a quiet pulse, no spinner. */
+.pp[aria-busy="true"] { animation: pp-wait 1.2s ease-in-out infinite; }
+@keyframes pp-wait { 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .pp[aria-busy="true"] { animation: none; opacity: .6; } }
