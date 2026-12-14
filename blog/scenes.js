@@ -85,7 +85,7 @@ const MODELS = {
   const CLOSE = () => icon("M6 6l12 12M18 6 6 18");
   const SCENE_NAMES = { moto: "Brief 1 · motocross", sheet: "Brief 2 · character sheet", runner: "Brief 3 · runner", guide: "Draw Control · flying car",
     "guide-runner": "Draw Control · runner in New York", "guide-skater": "Draw Control · anime skateboarder", "guide-forklift": "Draw Control · factory forklift",
-    "kling-guide": "Kling · flying car", "kling-guide-skater": "Kling · anime skateboarder", "kling-guide-runner": "Kling · runner in New York" };
+    "kling-guide": "Kling · flying car", "kling-guide-forklift": "Kling · factory forklift", "kling-guide-runner": "Kling · runner in New York" };
 
   // The page plays light web copies; Full view loads the originals as generated
   // (full/ under the clip base), only for the scene it opens. Clips come from the
@@ -283,6 +283,7 @@ const MODELS = {
     // Draw Control takes (data-rows="take"): one take each, cost per take as returned, no frame rate or sound measured.
     // data-rows="tries" adds the number of takes tried.
     const rows = el.dataset.rows === "take" || el.dataset.rows === "tries" ? [
+      ...(el.dataset.rows === "tries" ? mode : []),
       row("Take", (c) => or(c.take, (v) => v)),
       row("Length", (c) => or(c.dur, (v) => `${v} s`)),
       row("Resolution", (c) => or(c.res, (v) => v)),
