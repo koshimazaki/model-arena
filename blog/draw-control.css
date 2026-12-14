@@ -1,0 +1,105 @@
+/* The Draw Control part of the post: the five-model players, the take facts, the
+   inline draft marks and the cost and tries section. Loaded after the page's own
+   <style>, on the same tokens (index.html :root). Colours outside those tokens are
+   palette values from the Runware tokens file, named here once. */
+:root {
+  --dc-bar: #7edc7a;      /* --chart-1 */
+  --dc-dim: #9a9a9a;      /* --rw-neutral-30 */
+  --dc-off: #6b6b6b;      /* --rw-neutral-40 */
+  --dc-grid: #2e2e2e;     /* --rw-neutral-80 */
+  --dc-raised: #252525;   /* --rw-neutral-90 */
+}
+
+/* Players. Model tiles are always the same size as each other.
+   n5: five models, three over two, the second row centred (Videos only in Full view).
+   n6: the guide and five models, three by two.
+   n7: the drawing and the guide on the first row, then the five models three over two. */
+.clips.n5, .clips.n7 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.clips.n5 > * { grid-column: span 2; }
+.clips.n5 > :nth-child(4) { grid-column: 2 / span 2; }
+.clips.n6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.clips.n7 > * { grid-column: span 2; }
+.clips.n7 > :nth-child(-n+2) { grid-column: span 3; }
+.clips.n7 > :nth-child(6) { grid-column: 2 / span 2; }
+@media (max-width: 760px) {
+  .clips.n5, .clips.n6, .clips.n7 { grid-template-columns: minmax(0, 1fr); }
+  .clips.n5 > *, .clips.n7 > * { grid-column: auto !important; }
+}
+/* Full view: rows that fit the window. Factor = width over the rows' height. */
+.lb-frame.fit5, .lb-frame.fit6 { width: min(1600px, 100%, calc((94vh - 280px) * 2.6)); }
+.lb-frame.fit7 { width: min(1600px, 100%, calc((94vh - 400px) * 1.52)); }
+
+/* A clip's written review from the gallery, under its name. */
+.clip figcaption .review { margin: 4px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--muted-foreground); }
+h4 { font-weight: 600; font-size: 16px; margin: 32px 0 12px; }
+.facts .nr { color: var(--dc-dim); font-style: italic; }
+
+/* Small tables in the text column (price per take, usable clip). */
+.table-wrap.fit table { min-width: 560px; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* An unverified sentence inside a paragraph: dashed warning underline. The reason
+   is in the .draft box right after it. */
+.unverified { text-decoration: underline dashed var(--yellow); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.draft + .draft { margin-top: -20px; }
+.draft p { margin: 8px 0 0; color: var(--muted-foreground); font-size: 14px; }
+.draft ul { margin: 8px 0 0; padding-left: 20px; }
+.draft li { color: var(--muted-foreground); }
+
+/* Cost and tries (ported from the review card of 11 Dec 2026; numbers unchanged). */
+.cost .ct-sub { color: var(--dc-dim); font-size: 13px; margin: 0 0 14px; }
+.cost h3 { font-size: 15px; margin: 24px 0 10px; color: var(--muted-foreground); }
+.ct-grid { display: grid; gap: 12px; }
+.ct-g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 12px; }
+.ct-g5 { display: flex; flex-wrap: wrap; }
+.ct-g5 > * { flex: 1 1 120px; }
+.ct-tile, .ct-chart, .ct-model { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); }
+.ct-tile { padding: 14px 16px; }
+.ct-tile .ct-label { font-size: 13px; color: var(--muted-foreground); min-height: 2.9em; }
+.ct-tile .ct-value { font-size: 28px; font-weight: 500; line-height: 1.15; margin-top: 6px; color: var(--primary); font-variant-numeric: tabular-nums; }
+.ct-tile .ct-value small { font-size: 15px; font-weight: 500; color: var(--dc-dim); }
+.ct-tile .ct-note { font-size: 12px; color: var(--dc-dim); margin-top: 6px; }
+.ct-chart { padding: 18px 20px 14px; }
+.ct-rows { display: grid; grid-template-columns: 150px minmax(0, 1fr); row-gap: 12px; align-items: center; }
+.ct-grp { grid-column: 1 / -1; font: 11px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--dc-dim); margin-top: 4px; }
+.ct-name { font-size: 14px; color: var(--foreground); }
+.ct-name small { display: block; font-size: 12px; color: var(--dc-dim); }
+.ct-plot { position: relative; height: 22px; background-image: linear-gradient(to right, var(--dc-grid) 1px, transparent 1px); background-size: 25% 100%; }
+.ct-bar, .ct-stack { position: absolute; left: 0; top: 2px; height: 18px; outline: none; }
+.ct-bar { background: var(--dc-bar); border-radius: 0 4px 4px 0; }
+.ct-bar:hover, .ct-bar:focus-visible { background: var(--primary); }
+.ct-stack { display: flex; gap: 2px; }
+.ct-stack i { display: block; flex: 1; background: var(--dc-bar); }
+.ct-stack i:last-of-type { border-radius: 0 4px 4px 0; }
+.ct-stack.off i { background: var(--dc-off); }
+.ct-stack:hover i, .ct-stack:focus-visible i { background: var(--primary); }
+.ct-stack.off:hover i, .ct-stack.off:focus-visible i { background: var(--dc-dim); }
+.ct-bar:focus-visible, .ct-stack:focus-visible { box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--primary); }
+.ct-val { position: absolute; top: 0; line-height: 22px; font-size: 14px; font-weight: 600; padding-left: 8px; white-space: nowrap; color: var(--foreground); font-variant-numeric: tabular-nums; }
+.ct-val small { font-weight: 400; font-size: 12px; color: var(--dc-dim); margin-left: 6px; }
+.ct-tip { position: absolute; left: 0; bottom: 26px; z-index: 2; width: max-content; max-width: 340px; background: var(--dc-raised); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 6px 9px; font-size: 12px; line-height: 1.4; color: var(--foreground); opacity: 0; pointer-events: none; transition: opacity .12s; box-shadow: 0 8px 24px rgb(0 0 0 / .45); }
+.ct-bar:hover .ct-tip, .ct-bar:focus-visible .ct-tip, .ct-stack:hover .ct-tip, .ct-stack:focus-visible .ct-tip { opacity: 1; }
+/* Room on the right for the longest value, so no label runs past the card. */
+.ct-plot, .ct-ticks { margin-right: 56px; }
+.ct-axis { display: grid; grid-template-columns: 150px minmax(0, 1fr); margin-top: 6px; }
+.ct-ticks { display: flex; justify-content: space-between; font: 11px/1 var(--font-mono); color: var(--dc-dim); }
+.ct-ticks span { width: 0; white-space: nowrap; }
+.ct-ticks span:last-child { direction: rtl; }
+.ct-caveat { font-size: 12px; color: var(--dc-dim); margin: 10px 0 0; }
+.ct-model { padding: 12px 14px; }
+.ct-model .ct-m { font-weight: 600; font-size: 14px; color: var(--foreground); }
+.ct-model .ct-for { font-size: 13px; line-height: 1.5; color: var(--muted-foreground); margin-top: 4px; }
+.ct-model .ct-tries { font: 11px/1.3 var(--font-mono); color: var(--dc-dim); margin-top: 8px; }
+@media (prefers-reduced-motion: reduce) { .ct-tip { transition: none; } }
+@media (max-width: 560px) {
+  .ct-g3 { grid-template-columns: minmax(0, 1fr); }
+  .ct-rows, .ct-axis { grid-template-columns: 104px minmax(0, 1fr); }
+  .ct-chart { padding: 14px 12px 12px; }
+  .ct-plot, .ct-ticks { margin-right: 60px; }
+  .ct-ticks span:nth-child(2n) { visibility: hidden; }
+  .ct-name { padding-right: 8px; }
+  .ct-val { line-height: 1.1; top: 0; }
+  .ct-val small { display: block; margin-left: 0; }
+  .ct-tip { max-width: 220px; white-space: normal; }
+}

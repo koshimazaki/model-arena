@@ -11,6 +11,8 @@ summary: How the published post (blog/) reaches Cloudflare Pages and R2, and how
 | --- | --- |
 | `blog/index.html` | the post; `<meta name="media-base">` names where the clips load from |
 | `blog/scenes.js` | the clip list (`CLIPS`) and the player |
+| `blog/draw-control-clips.js` | the Draw Control comparison (four scenes, five models each), taken from Draw Control's `published/index.json`; loaded before `scenes.js`. These clips carry their own `src` and `poster` on `https://draw-control.pages.dev/published/`, not the media base |
+| `blog/post.css`, `blog/draw-control.css` | the post's styles, and the Draw Control players, take facts, draft marks and the cost and tries section |
 | `blog/media/*.jpg` | posters, the two reference stills and the author picture (committed) |
 | `blog/_headers` | Cloudflare Pages headers; `X-Robots-Tag: noindex` while the post is a draft |
 | `scripts/blog-encode.sh` | makes a clip's web copy and poster from a studio run and prints its `CLIPS` line |

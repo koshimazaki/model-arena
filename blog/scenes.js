@@ -1,7 +1,7 @@
 // CLIPS: the takes shown on the page. To swap a pick, run
 //   GENOBI_LOCAL=<studio .local folder> scripts/blog-encode.sh <job-id>[@poster-seconds]
 // and replace that clip's line with the JSON line it prints (keep scene and role).
-// role "main" fills a scene's three-up player; "pov" fills the scene-1 side note.
+// role "main" fills a scene's player; "pov" fills the scene-1 side note.
 // Optional: label (overrides the model name), mode (the facts table's Input row;
 // default "text to video"), blocked (a run that produced no clip: shown as a card).
 // Facts come from Genobi Studio's jobs.json (cost = Runware's includeCost; secs = updatedAt - createdAt).
@@ -18,21 +18,8 @@ const CLIPS = [
   {"scene": "runner", "role": "main", "id": "873c2f11", "model": "runware-h3-frame", "prompt": "nike advert, runner in the new york city. Moving accross pavement, fine greain, visible logo, characters  strength and speed", "refs": 1, "w": 1344, "h": 768, "fps": 24.0, "cost": 0.8, "secs": 204, "dur": 10.0, "audio": true, "mode": "first frame (one still)"},
   {"scene": "runner", "role": "main", "id": "23a921db", "model": "flux-3-i2v", "prompt": "shoe manufacturer advert, runner in the new york city. Moving accross pavement, fine greain, visible logo, characters  strength and speed", "refs": 1, "w": 1280, "h": 704, "fps": 24.0, "cost": 1.5, "secs": 100, "dur": 10.0, "audio": true, "mode": "image to video (start image)"},
   { "scene": "runner", "role": "main", "model": "runware-seedance-2-5", "blocked": "Rejected by ByteDance's content moderation. Runware answered every Seedance run of this brief with invalidProviderContent: \"The generated content was flagged and rejected by ByteDance's content moderation system.\" Nothing was charged.", "mode": "text to video and first frame, same start image" },
-  // Draw Control (Example 1). The inputs first: the map played back (recorded from the page by stepping its scrub bar,
-  // one screenshot per frame) and the guide clip itself (Settings > Download guide (.zip) > guide.mp4). Then the three
-  // models that followed the guide with the same references. No cost or time recorded for these runs.
-  { scene: "guide", role: "main", id: "drawing-ex1", input: true, model: "draw-control-map", label: "The drawing, played back in Draw Control", w: 1280, h: 720, fps: 24, dur: 14.04, audio: true },
-  { scene: "guide", role: "main", id: "guide-ex1", input: true, model: "draw-control-guide", label: "The guide, from Draw Control", w: 1280, h: 720, fps: 24, dur: 14.04, audio: true },
-  { scene: "guide", role: "main", id: "febe9cb1", model: "runware-seedance-2-5", w: 1280, h: 720, fps: 24, dur: 14.04, audio: true },
-  { scene: "guide", role: "main", id: "224d7eae", model: "runware-kling-4", w: 1280, h: 720, fps: 24, dur: 14.04, audio: true },
-  { scene: "guide", role: "main", id: "ecc3166d", model: "runware-h3", w: 1344, h: 768, fps: 24, dur: 14.38, audio: true },
-  // Draw Control, Example 2: one guide, three subjects.
-  { scene: "guide2", role: "main", id: "drawing-ex2", input: true, model: "draw-control-map", label: "The drawing, played back in Draw Control", w: 1280, h: 720, fps: 24, dur: 12.04, audio: true },
-  { scene: "guide2", role: "main", id: "guide-ex2", input: true, model: "draw-control-guide", label: "The guide, from Draw Control", w: 1280, h: 720, fps: 24, dur: 12.04, audio: true },
-  { scene: "guide2", role: "main", id: "ea43cecf", model: "runware-kling-4", label: "Anime skater · Kling VIDEO 4.0", w: 1280, h: 720, fps: 24, dur: 11.04, audio: true },
-  { scene: "guide2", role: "main", id: "467386d7", model: "runware-seedance-2-5", label: "Anime skater · Seedance 2.5", w: 1280, h: 720, fps: 24, dur: 11.07, audio: true },
-  { scene: "guide2", role: "main", id: "316c556f", model: "runware-kling-4", label: "Runner · Kling VIDEO 4.0", w: 1280, h: 720, fps: 24, dur: 12.04, audio: true },
-  { scene: "guide2", role: "main", id: "cba0b6ba", model: "runware-seedance-2-5", label: "Forklift · Seedance 2.5", w: 1280, h: 720, fps: 24, dur: 12.06, audio: true },
+  // Draw Control: four scenes, five models each, in draw-control-clips.js (loaded before this file).
+  ...(window.DRAW_CONTROL_CLIPS || []),
 ];
 
 const MODELS = {
@@ -41,6 +28,8 @@ const MODELS = {
   "runware-h3": { name: "MiniMax H3", air: "minimax:h3@0" },
   "runware-h3-frame": { name: "MiniMax H3", air: "minimax:h3@0" },
   "flux-3-i2v": { name: "FLUX 3 Video", air: "black-forest-labs:flux-3" },
+  "flux-3-1-video": { name: "FLUX 3.1 Video", air: "bfl:flux@3.1-video" },
+  "happywan": { name: "HappyWan", air: "alibaba:happywan@0" },
 };
 
 (() => {
@@ -93,17 +82,20 @@ const MODELS = {
 
   const EXPAND = () => icon("m15 15 6 6M15 9l6-6M21 16v5h-5M21 8V3h-5M3 16v5h5M3 21l6-6M3 8V3h5M9 9 3 3");
   const CLOSE = () => icon("M6 6l12 12M18 6 6 18");
-  const SCENE_NAMES = { moto: "Brief 1 · motocross", sheet: "Brief 2 · character sheet", runner: "Brief 3 · runner", guide: "Draw Control · drawn guide", guide2: "Draw Control · one guide, three subjects" };
+  const SCENE_NAMES = { moto: "Brief 1 · motocross", sheet: "Brief 2 · character sheet", runner: "Brief 3 · runner", guide: "Draw Control · flying car",
+    "guide-runner": "Draw Control · runner in New York", "guide-skater": "Draw Control · anime skateboarder", "guide-forklift": "Draw Control · factory forklift" };
 
   // The page plays light web copies; Full view loads the originals as generated
   // (full/ under the clip base), only for the scene it opens. Clips come from the
   // page's <meta name="media-base"> (an R2 public URL), else from media/ beside the
-  // page; posters always sit beside the page.
+  // page; posters always sit beside the page. A clip with its own src (the Draw
+  // Control takes) plays that file in both views, with its own poster (null: none).
   function tile(c, base, onExpand, full) {
     const m = MODELS[c.model] || { name: c.model, air: "" };
-    const same = !c.prompt || words(c.prompt).join(" ") === words(base).join(" ");
-    const src = full ? `${CLIP_BASE}full/${c.id}.mp4` : `${CLIP_BASE}${c.id}.mp4`;
-    const video = h("video", { muted: true, playsinline: true, preload: full ? "auto" : "metadata", poster: `media/${c.id}.jpg`, src });
+    const same = !c.prompt || !base || words(c.prompt).join(" ") === words(base).join(" ");
+    const src = c.src || (full ? `${CLIP_BASE}full/${c.id}.mp4` : `${CLIP_BASE}${c.id}.mp4`);
+    const poster = c.poster === undefined ? `media/${c.id}.jpg` : c.poster;
+    const video = h("video", { muted: true, playsinline: true, preload: full ? "auto" : "metadata", poster, src });
     video.muted = true;
     const spk = h("button", { class: "spk", "aria-pressed": "false", "aria-label": `Listen to ${c.label || m.name}`, title: "Listen to this clip" }, SPK());
     const ex = onExpand
@@ -112,6 +104,7 @@ const MODELS = {
     return h("figure", { class: "clip" },
       h("div", { class: "frame" }, video, spk, ex),
       h("figcaption", {}, h("b", {}, c.label || m.name),
+        c.review ? h("p", { class: "review" }, c.review) : null,
         c.prompt ? h("details", {}, h("summary", {}, "Prompt ", h("span", {}, same ? "· as written" : "· tuned, changes marked")),
           h("p", { class: "prompt" }, same ? c.prompt : diff(base, c.prompt))) : null));
   }
@@ -196,8 +189,8 @@ const MODELS = {
     pauseAll();
     const all = which === "all";
     const shownCount = all ? clips.length : 1;
-    // Four to six clips sit in two rows in Full view (guidance over videos, or two by two), sized to fit the window.
-    const frame = h("div", { class: `lb-frame${all ? "" : " one"}${shownCount >= 4 && shownCount <= 6 ? ` fit${shownCount}` : ""}` });
+    // Four to seven clips sit in rows sized to fit the window (see the .fit rules in the CSS).
+    const frame = h("div", { class: `lb-frame${all ? "" : " one"}${shownCount >= 4 && shownCount <= 7 ? ` fit${shownCount}` : ""}` });
     const size = h("button", { class: "lb-size", hidden: all }, "Actual size");
     const close = h("button", { class: "lb-close", "aria-label": "Close full view", onclick: () => lb.close() }, CLOSE());
     const title = all ? `All ${clips.length} clips · ${SCENE_NAMES[scene] || ""}` : clips[which].label || name(clips[which]);
@@ -219,7 +212,7 @@ const MODELS = {
       clips.map((c, i) => h("button", { "aria-current": String(i === which), onclick: () => go(i) }, c.label || name(c))));
     const one = all ? null : clips[which].prompt;
     const promptText = all ? (clips.some((c) => c.prompt) ? "Click a clip to see it alone, with its prompt." : "Click a clip to see it alone.")
-      : !one ? "" : (words(one).join(" ") === words(base).join(" ") ? one : diff(base, one));
+      : !one ? "" : (!base || words(one).join(" ") === words(base).join(" ") ? one : diff(base, one));
     lb.replaceChildren(h("div", { class: "lb-inner" },
       h("div", { class: "lb-bar" }, h("b", {}, title), h("div", { class: "lb-tools" }, size, close)),
       frame, strip, h("p", { class: "lb-prompt" }, promptText)));
@@ -233,7 +226,12 @@ const MODELS = {
     const clips = all.filter((c) => !c.blocked);
     const blocked = all.filter((c) => c.blocked);
     if (!clips.length) return;
-    const base = (CLIPS.find((c) => c.scene === el.dataset.scene && c.role === "main" && !c.blocked) || clips[0]).prompt;
+    // Prompts are marked against the scene's first prompt (inputs such as a guide carry none), or with
+    // data-base="shortest" against its shortest: the plain shot description, where models added lines to it.
+    const prompted = CLIPS.filter((c) => c.scene === el.dataset.scene && c.role === "main" && !c.blocked && c.prompt);
+    const base = el.dataset.base === "shortest"
+      ? prompted.reduce((a, c) => (!a || c.prompt.length < a.length ? c.prompt : a), null)
+      : (prompted[0] || clips[0]).prompt;
     const scene = el.dataset.scene;
     const g = grid(clips, base, (i) => openLb(clips, base, scene, i, g.state()));
     // Where a scene shows its inputs beside the models (input: true), a second button opens the models alone.
@@ -248,21 +246,35 @@ const MODELS = {
     el.replaceChildren(h("div", { class: "views" }, only, full), ...g.nodes, ...cards);
   }
 
+  // A fact that was never recorded reads "not recorded", never a guess or an error.
+  const known = (v) => v != null && v !== "" && !Number.isNaN(v);
+  const or = (v, f) => (known(v) ? f(v) : h("span", { class: "nr" }, "not recorded"));
+
   function facts(el) {
-    const clips = CLIPS.filter((c) => c.scene === el.dataset.scene && c.role === "main" && !c.blocked);
+    // Inputs (the drawing, the guide) have no facts of their own: models only.
+    const clips = CLIPS.filter((c) => c.scene === el.dataset.scene && c.role === "main" && !c.blocked && !c.input);
     const row = (label, f) => h("tr", {}, h("th", {}, label), clips.map((c) => h("td", {}, f(c))));
     // Input mode only where a brief mixes them (brief 3); briefs 1 and 2 are all text to video.
     const mode = clips.some((c) => c.mode) ? [row("Input", (c) => c.mode || "text to video")] : [];
+    // Draw Control takes (data-rows="take"): one take each, cost per take as returned, no frame rate or sound measured.
+    const rows = el.dataset.rows === "take" ? [
+      row("Take", (c) => or(c.take, (v) => v)),
+      row("Length", (c) => or(c.dur, (v) => `${v} s`)),
+      row("Resolution", (c) => or(c.res, (v) => v)),
+      row("Cost per take", (c) => or(c.cost, (v) => `$${v.toFixed(2)}`)),
+      row("Time to result", (c) => or(c.secs, (v) => `≈ ${mins(v)}`)),
+    ] : [
+      ...mode,
+      row("Duration", (c) => or(c.dur, (v) => `${v.toFixed(2)} s`)),
+      row("Resolution", (c) => (known(c.w) && known(c.h) ? `${c.w}×${c.h}` : or(null))),
+      row("Frame rate", (c) => or(c.fps, (v) => `${v} fps`)),
+      row("Sound", (c) => (c.audio ? "generated" : "none")),
+      row("Cost per 10 s HD clip", (c) => or(c.cost, (v) => `$${v.toFixed(2)}`)),
+      row(["Time to result ", h("small", {}, "(approx.)")], (c) => or(c.secs, (v) => `≈ ${mins(v)}`)),
+    ];
     el.replaceChildren(h("table", {},
-      h("thead", {}, h("tr", {}, h("th", {}), clips.map((c) => h("th", {}, name(c))))),
-      h("tbody", {},
-        ...mode,
-        row("Duration", (c) => `${c.dur.toFixed(2)} s`),
-        row("Resolution", (c) => `${c.w}×${c.h}`),
-        row("Frame rate", (c) => `${c.fps} fps`),
-        row("Sound", (c) => (c.audio ? "generated" : "none")),
-        row("Cost per 10 s HD clip", (c) => `$${c.cost.toFixed(2)}`),
-        row(["Time to result ", h("small", {}, "(approx.)")], (c) => `≈ ${mins(c.secs)}`))));
+      h("thead", {}, h("tr", {}, h("th", {}), clips.map((c) => h("th", {}, c.label || name(c))))),
+      h("tbody", {}, ...rows)));
   }
 
   // A reference image opens bigger in a small window over the page: click or Enter to open; click, Escape or the cross to close.
