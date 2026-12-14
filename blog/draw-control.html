@@ -270,9 +270,9 @@
 <p class="note">From <a href="https://runware.ai/docs/models/klingai-video-4-5-preview">runware.ai/docs/models/klingai-video-4-5-preview</a>, read 14 December 2026. Kling V4.5 Preview is the name Draw Control gives it.</p>
 <p><strong>It does not take the guide.</strong> Sent Draw Control's request in Kling VIDEO 4.0's form, Runware refused it at once and charged nothing: "Parameter 'inputs.referenceImages' is not supported by this model." The model has no input for a guide video or for reference images.</p>
 <p>So these four takes are a different test from the rest of this post. Each was made from one of the scene's two images, the setting, used as a frame, and from the drawn shot written out as a camera move with times. The flying car and the skateboarder start on their setting image. The forklift and the runner end on theirs, because that drawing ends on the wide view those two images show. Kling VIDEO 4.0, beside it, had the guide video and both images.</p>
-<p>Each take was a 480p draft, then the same draft rendered at 1080p. The drafts came back in 82 to 103 seconds and the renders in 2 to 6.5 minutes. All four are first tries.</p>
-<p><strong>Kling V4.5 Preview is really good.</strong> Its clips are more cinematic than Kling VIDEO 4.0's, and for look it is now about on par with Seedance 2.5.</p>
-<div class="draft">Run on 14 December 2026, one take per scene. Each was checked on eight frames, not watched in motion. The comparison is not like for like: one model followed a guide video and the other a written description. Cost is the draft plus the render as Runware returned them; time is from each request to its result, and leaves out the pause between draft and render.</div>
+<p>Each take was a 480p draft, then the same draft rendered at 1080p. The drafts came back in 82 to 103 seconds and the renders in 2 to 6.5 minutes. The flying car, the forklift and the runner are first tries. The skateboarder is the second: in the first the camera passed through a wall and a fire hydrant dissolved, so the prompt was given a straight path down the alley and told to keep solid things solid.</p>
+<p><strong>Kling V4.5 Preview is really good.</strong> Its clips are more cinematic than Kling VIDEO 4.0's, and for look it is now about on par with Seedance 2.5. The runner is the best of the four, and the best first try.</p>
+<div class="draft">Run on 14 December 2026: one take per scene, and two for the skateboarder. Each was checked on eight to twelve frames, not watched in motion. The comparison is not like for like: one model followed a guide video and the other a written description. Cost is the draft plus the render as Runware returned them; time is from each request to its result, and leaves out the pause between draft and render.</div>
 <h3 id="kling-guide">The flying car</h3>
 </main>
 
@@ -304,7 +304,7 @@
 <div class="wide" style="max-width:1040px">
   <figure class="media">
     <div class="stagecard"><div class="player" data-scene="kling-guide-runner" data-role="main" data-base="shortest"></div></div>
-    <figcaption>Kling V4.5 Preview opens close on the trainers, pulls back alongside, has the runner in the air over a puddle at about 6.7 seconds, and ends on the high street view of its setting image.</figcaption>
+    <figcaption>Kling V4.5 Preview opens close on the trainers, pulls back alongside, has the runner in the air over a puddle at about 6.7 seconds, and ends on the high street view of its setting image. She runs left to right, the opposite way to the drawing: with no guide video, nothing told the model which way to go.</figcaption>
   </figure>
 </div>
 
@@ -316,13 +316,13 @@
 <div class="wide" style="max-width:1040px">
   <figure class="media">
     <div class="stagecard"><div class="player" data-scene="kling-guide-skater" data-role="main" data-base="shortest"></div></div>
-    <figcaption>Kling V4.5 Preview starts on its setting image, moves through the gap and drops close on the wheels, travels alongside, has the skater in the air at about 7.5 seconds and ends high over the street.</figcaption>
+    <figcaption>Kling V4.5 Preview, second try: it starts on its setting image, moves straight down the alley and out onto the pavement, drops close on the board, travels alongside past trees and posts, has the skater in the air at about 9 seconds, later than the drawing's 6.6, and ends high over the street.</figcaption>
   </figure>
 </div>
 
 <main class="col">
 <div class="facts" data-scene="kling-guide-skater" data-rows="tries"></div>
-<p class="note">Tries counts the takes of that model and scene in the Draw Control gallery, so it is a lower bound. For Kling V4.5 Preview it is the number of drafts made: one per scene.</p>
+<p class="note">Tries counts the takes of that model and scene in the Draw Control gallery, so it is a lower bound. For Kling V4.5 Preview it is the number of drafts made, each rendered at 1080p.</p>
 
 <h2 id="tools">The tools behind this post</h2>
 <div class="tools">

@@ -46,30 +46,32 @@ window.DRAW_CONTROL_CLIPS = [
 // cost and secs are draft plus render, as Runware returned them and as timed from request to result
 // (polls 20 seconds apart); draft and render hold the two parts. The page plays a 1280-wide copy.
 // tries: for Kling VIDEO 4.0, takes of that scene in the Draw Control gallery (a lower bound).
+// The skateboarder is the second try: in the first (kling45-skater.mp4) the camera passed through a wall and a
+// fire hydrant dissolved, so the prompt was given a straight path down the alley and told to keep solid things solid.
 (() => {
   const all = window.DRAW_CONTROL_CLIPS;
   const TRIES = { "guide": "1 in the gallery", "guide-forklift": "2 in the gallery", "guide-runner": "1 in the gallery", "guide-skater": "2 in the gallery" };
   const K45 = {
    "guide-skater": {
-   "id": "kling45-skater",
-   "src": "https://pub-a43ab278435c48f28b76e8ecc0307ccd.r2.dev/draw-control/takes/kling45-skater.mp4",
-   "poster": "media/kling45-skater.jpg",
-   "take": "First try · 480p draft, then 1080p",
+   "id": "kling45-skater-2",
+   "src": "https://pub-a43ab278435c48f28b76e8ecc0307ccd.r2.dev/draw-control/takes/kling45-skater-2.mp4",
+   "poster": "media/kling45-skater-2.jpg",
+   "take": "Second try · 480p draft, then 1080p",
    "res": "1920×1072 (file)",
    "cost": 2.952,
-   "secs": 248,
+   "secs": 268,
    "draft": {
     "cost": 0.588,
-    "secs": 103.2
+    "secs": 103
    },
    "render": {
     "cost": 2.364,
-    "secs": 144.4
+    "secs": 164.6
    },
    "dur": 12,
-   "tries": "1",
+   "tries": "2",
    "mode": "the setting image as first frame, the camera written out with times",
-   "prompt": "Begin exactly at <<<image_1>>> and continue as one unbroken shot, no cuts, in the same anime style: clean outlines, flat colours, cel shading, a soft afternoon sky. An anime-style skateboarder in a loose hoodie and sneakers pushes along an anime city street at one steady speed, past shops and cafés. The camera moves through the gap and drops low, close on the skateboard's wheels and deck as they push along, travelling beside them. At about 3 seconds the camera lifts and pulls back, still travelling alongside, so the skater passes behind the shopfronts and shows through the gaps. At about 6.6 seconds the skater does one ollie in a gap. From about 7.3 seconds the camera rises to a high three-quarter view of the whole street. Keep the skater's face, build and outfit consistent throughout."
+   "prompt": "Begin exactly at <<<image_1>>> and continue as one unbroken shot, no cuts, in the same anime style: clean outlines, flat colours, cel shading, a soft afternoon sky. An anime-style skateboarder in a loose hoodie and sneakers pushes along an anime city street at one steady speed, always in the same direction, past shops and cafés. The camera glides straight forward down the middle of the alley and out onto the pavement, the two walls sliding past on either side; it never passes through a wall. Everything solid stays solid and in place: the walls, the fire hydrant, the bollards and the street furniture do not move, melt or dissolve. On the pavement the camera drops low, close on the skateboard's wheels and deck as they push along, travelling beside them. At about 3 seconds the camera lifts and pulls back, still travelling alongside, so the skater passes behind the shopfronts and shows through the gaps. At about 6.6 seconds the skater does one ollie in a gap. From about 7.3 seconds the camera rises to a high three-quarter view of the whole street. Keep the skater's face, build and outfit consistent throughout."
   },
    "guide": {
     "id": "kling45-flyer",
