@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="media-base" content="https://pub-a43ab278435c48f28b76e8ecc0307ccd.r2.dev/">
-<title>How closely can five AI video models follow a drawing?</title>
+<title>One drawn shot, five video models</title>
 <meta name="description" content="Draft for the Runware blog: one drawn camera move, four scenes, five video models, and what Kling V4.5 Preview does without a guide.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,20 +16,21 @@
 
 <header class="post col">
   <div class="kicker">Runware · Draw Control · Video</div>
-  <h1>How closely can five AI video models follow a drawing?</h1>
-  <p class="dek">I drew a flight path for a car. HappyWan nailed the turn between two towers and gave the car a pair of wings.</p>
+  <h1>One drawn shot, five video models</h1>
+  <p class="dek">What's the simplest way to control motion in AI-generated video? What if you could just draw it?</p>
   <div class="byline"><span class="avatar" aria-hidden="true"></span>
     <span>Radek Rudnicki · draft for the Runware blog · <span id="readtime">— min read</span></span></div>
 </header>
 
 <main class="col">
-<p>I'd used a little orange plane to show the car where to go. I thought the model would borrow the movement. It borrowed the silhouette, too.</p>
-<p>I built <a href="https://draw-control.pages.dev/">Draw Control</a> to choreograph a shot with two lines. One sets the subject's path. The other tells the camera how to follow. I can block out a city with grey boxes and time a turn to the music.</p>
+<p>That was the idea behind <a href="https://draw-control.pages.dev/">Draw Control</a>. I wanted to explore a more intuitive way to direct generative video, drawing the paths of the subject and camera, blocking out the environment with simple 3D primitives and synchronising movement to music.</p>
+<p>Using Three.js, Draw Control turns these drawings into an animated 3D scene that serves as a motion guide for video generation.</p>
+<p>In this article, we explore how five video models interpret the same 3D guidance, how closely they follow the intended movement, framing and timing, and where they take creative liberties.</p>
 <figure class="media ref">
   <img src="media/ref-drawing.jpg" width="1600" height="900" loading="lazy" alt="A top view of the drawing in Draw Control: an orange line for the subject's path and a blue line for the camera, among grey blocks">
   <figcaption>The subject follows the orange line. The camera follows the blue one.</figcaption>
 </figure>
-<p>Draw Control turns the sketch into a guide video. I made two guides and used them to shoot four scenes through Runware. For each scene, I gave five models the same guide and reference images, tailored the prompts and picked one take from each model.</p>
+<p>I made two guides and used them to shoot four scenes through Runware. For each scene, I gave five models the same guide and reference images, tailored the prompts and picked one take from each model.</p>
 
 <h2 id="guide1">The turn between the towers</h2>
 <p>I wanted to stay close behind the car as it banked left, then look straight down as it landed. <strong>Kling VIDEO 4.0</strong> came closest. <strong>Seedance 2.5</strong> gave the most cinematic flight. <strong>FLUX 3.1 Video</strong> kept the taillights in frame through the bank. <strong>MiniMax H3</strong> made the turn, then swung round to face the car.</p>
@@ -48,7 +49,8 @@
 
 <main class="col">
 <h3 id="nowings">Why did the car grow wings?</h3>
-<p>To fix the HappyWan shot, I added "no wings" to the prompt. The wings stayed.</p>
+<p><strong>HappyWan</strong> nailed the turn between the two towers and gave the car a pair of wings. I'd used a little orange plane to show the car where to go. I thought the model would borrow the movement. It borrowed the silhouette, too.</p>
+<p>To fix the shot, I added "no wings" to the prompt. The wings stayed.</p>
 <p>For take three, I went back to the original prompt and changed just the guide. I took the wings and tail fin off the plane. This time the car came back without wings.</p>
 <figure class="media ref">
   <video controls playsinline preload="metadata" poster="media/happywan-wings.jpg" src="https://pub-a43ab278435c48f28b76e8ecc0307ccd.r2.dev/draw-control/takes/happywan-wings.mp4"></video>
