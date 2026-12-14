@@ -11,7 +11,7 @@ summary: How the published post (blog/) reaches Cloudflare Pages and R2, and how
 | --- | --- |
 | `blog/index.html` | the post; `<meta name="media-base">` names where the clips load from |
 | `blog/scenes.js` | the clip list (`CLIPS`) and the player |
-| `blog/draw-control-clips.js` | the Draw Control comparison (four scenes, five models each), taken from Draw Control's `published/index.json`; loaded before `scenes.js`. These clips carry their own `src` and `poster` on `https://draw-control.pages.dev/published/`, not the media base |
+| `blog/draw-control-clips.js` | the Draw Control comparison (four scenes, five models each), taken from Draw Control's `published/index.json`; loaded before `scenes.js`. These clips carry their own `src`: the gallery's files, copied to the R2 bucket under `draw-control/takes/` (the two guides are `full/guide-ex1.mp4` and `full/guide-ex2.mp4`). They must come from R2: Cloudflare Pages ignores range requests, so a clip served from a Pages site cannot be seeked until it has downloaded whole, and the player cannot keep such clips on one clock. Their posters are in `blog/media/` |
 | `blog/post.css`, `blog/draw-control.css` | the post's styles, and the Draw Control players, take facts, draft marks and the cost and tries section |
 | `blog/media/*.jpg` | posters, the two reference stills and the author picture (committed) |
 | `blog/_headers` | Cloudflare Pages headers; `X-Robots-Tag: noindex` while the post is a draft |
