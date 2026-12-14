@@ -92,12 +92,22 @@ const MODELS = {
   // page's <meta name="media-base"> (an R2 public URL), else from media/ beside the
   // page; posters always sit beside the page. A clip with its own src (the Draw
   // Control takes) plays that file in both views, with its own poster (null: none).
+  const HELD = new Map();
+  /** A file fetched whole, once, as an object URL (the same promise for every caller). */
+  const inMemory = (src) => {
+    if (!HELD.has(src)) HELD.set(src, fetch(src).then((r) => (r.ok ? r.blob() : Promise.reject(new Error(String(r.status))))).then((b) => URL.createObjectURL(b)));
+    return HELD.get(src);
+  };
   function tile(c, base, onExpand, full) {
     const m = MODELS[c.model] || { name: c.model, air: "" };
     const same = !c.prompt || !base || words(c.prompt).join(" ") === words(base).join(" ");
     const src = c.src || (full ? `${CLIP_BASE}full/${c.id}.mp4` : `${CLIP_BASE}${c.id}.mp4`);
     const poster = c.poster === undefined ? `media/${c.id}.jpg` : c.poster;
-    const video = h("video", { muted: true, playsinline: true, preload: full ? "auto" : "metadata", poster, src });
+    // An input with its own file (the guide) is fetched once, whole, and played from memory in every scene that
+    // shows it: the takes are timed against it, and it must never wait for a connection behind them.
+    const held = Boolean(c.input && c.src);
+    const video = h("video", { muted: true, playsinline: true, preload: full ? "auto" : "metadata", poster, ...(held ? {} : { src }) });
+    if (held) inMemory(src).then((url) => { video.src = url; }, () => { video.src = src; });
     video.muted = true;
     const spk = h("button", { class: "spk", "aria-pressed": "false", "aria-label": `Listen to ${c.label || m.name}`, title: "Listen to this clip" }, SPK());
     const ex = onExpand
