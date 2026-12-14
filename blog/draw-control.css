@@ -112,3 +112,9 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .slot-line b { color: var(--foreground); font-weight: 600; }
 /* The two-column Kling table fits a phone without scrolling. */
 .facts[data-rows="tries"] table { min-width: 0; }
+
+/* The short page: a comparison video in the text column, and the take facts folded under each player. */
+figure.ref video { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); background: #000; }
+details.takes { margin-top: 14px; }
+details.takes[open] > summary { margin-bottom: 12px; }
+details.takes .note { margin-top: 10px; }

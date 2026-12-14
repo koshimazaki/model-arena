@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="media-base" content="https://pub-a43ab278435c48f28b76e8ecc0307ccd.r2.dev/">
-<title>One drawn shot, five video models</title>
-<meta name="description" content="Draft for the Runware blog: one camera move drawn in Draw Control, four scenes, five video models (FLUX 3.1 Video, Kling VIDEO 4.0, HappyWan, Seedance 2.5, MiniMax H3), with the cost of each take.">
+<title>How closely can five AI video models follow a drawing?</title>
+<meta name="description" content="Draft for the Runware blog: one drawn camera move, four scenes, five video models, and what Kling V4.5 Preview does without a guide.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -15,335 +15,168 @@
 <body>
 
 <header class="post col">
-  <div class="kicker">Model evaluation · Video · Draw Control</div>
-  <h1>One drawn shot, five video models</h1>
-  <p class="dek">Draw a camera move once, hand the same guide to every video model, and watch which one follows it.</p>
-  <div class="draft">Working title. The page holds only the Draw Control comparison; the full post, with the three written briefs, is <a href="index.html">From text to drawing</a>.</div>
+  <div class="kicker">Runware · Draw Control · Video</div>
+  <h1>How closely can five AI video models follow a drawing?</h1>
+  <p class="dek">I drew a flight path for a car. HappyWan nailed the turn between two towers and gave the car a pair of wings.</p>
   <div class="byline"><span class="avatar" aria-hidden="true"></span>
     <span>Radek Rudnicki · draft for the Runware blog · <span id="readtime">— min read</span></span></div>
 </header>
 
 <main class="col">
-
-<nav class="toc" aria-label="On this page"><strong>On this page</strong>
-  <ol>
-    <li><a href="#glance">At a glance</a></li>
-    <li><a href="#guide">What Draw Control is</a></li>
-    <li><a href="#five">One drawn shot, five models</a></li>
-    <li><a href="#guide1">Example 1: a flying car</a></li>
-    <li><a href="#guide2">Example 2: one guide, three subjects</a></li>
-    <li><a href="#guide-take">Our take, model by model</a></li>
-    <li><a href="#usable">What a usable flying-car clip cost</a></li>
-    <li><a href="#nowings">Testing the tip: the same guide without wings</a></li>
-    <li><a href="#cost">Draw Control: cost, time and tries</a></li>
-    <li><a href="#kling">Kling V4.5 Preview against Kling VIDEO 4.0</a></li>
-    <li><a href="#tools">The tools behind this post</a></li>
-  </ol>
-</nav>
-
-<h2 id="glance">At a glance</h2>
-<ul>
-  <li><strong>One guide, five models.</strong> A camera move drawn in Draw Control went, with the same images, music and shot description, to FLUX 3.1 Video, Kling VIDEO 4.0, HappyWan, Seedance 2.5 and MiniMax H3.</li>
-  <li><strong>Four scenes.</strong> A flying car, a runner in New York, an anime skateboarder and a factory forklift: one take per model per scene, played on one clock.</li>
-  <li><strong>Cost per take.</strong> As the Runware API returned it on 9 and 10 December 2026, with the gaps marked, and what a usable flying-car clip cost in takes.</li>
-  <li><strong>Two follow-ups.</strong> HappyWan on a guide without wings, and Kling V4.5 Preview against Kling VIDEO 4.0. The new model takes no guide video, so its four takes follow a written camera move. For look it is about on par with Seedance 2.5.</li>
-</ul>
-
-<h2 id="guide">What Draw Control is</h2>
-<p>This test steers the camera with a drawing, not with words. In <a href="https://draw-control.pages.dev/">Draw Control</a> you draw the subject's path and the camera's path on a map, block out the scene with simple grey shapes, and drop in a track. The page renders a guide clip, a stand-in figure with the camera move and the blockout timed to the beat, and the video model follows it for motion and framing while the prompt and the reference images decide the look.</p>
-<div class="links"><a class="btn" href="https://draw-control.pages.dev/">Try Draw Control live</a><a class="btn ghost" href="https://github.com/koshimazaki/draw-control">GitHub</a></div>
+<p>I'd used a little orange plane to show the car where to go. I thought the model would borrow the movement. It borrowed the silhouette, too.</p>
+<p>I built <a href="https://draw-control.pages.dev/">Draw Control</a> to choreograph a shot with two lines. One sets the subject's path. The other tells the camera how to follow. I can block out a city with grey boxes and time a turn to the music.</p>
 <figure class="media ref">
-  <img src="media/ref-drawing.jpg" width="1600" height="1000" loading="lazy" alt="Draw Control: a map with the subject's path in orange and the camera's path in blue, a 3D preview of the guide with a stand-in flying car among grey blocks, and the track with its camera lane below">
-  <figcaption>The drawing: the subject's path in orange and the camera's path in blue on the map, the guide preview beside it, and the camera lane under the track.</figcaption>
+  <img src="media/ref-drawing.jpg" width="1600" height="900" loading="lazy" alt="A top view of the drawing in Draw Control: an orange line for the subject's path and a blue line for the camera, among grey blocks">
+  <figcaption>The subject follows the orange line. The camera follows the blue one.</figcaption>
 </figure>
-<h2 id="five">One drawn shot, five models</h2>
-<p>Draw a camera move once, hand the same guide to every video model, and watch which one follows it. That is the whole test. Each model received the same inputs through the Runware API: a silent guide video of the drawn path, two reference images, a music track and one shot description. We ran four scenes this way: a flying car, a runner in New York, a skateboarder and a factory forklift.</p>
-<p><strong><a href="https://draw-control.pages.dev/#gallery">Open the comparison in Draw Control</a></strong> to play all five side by side on one clock, switch between takes and load any scene into the editor.</p>
-<div class="table-wrap fit">
-<table>
-  <thead><tr><th>Model</th><th>One 14-second take</th><th>Resolution</th><th>Best for, in this test</th></tr></thead>
-  <tbody>
-    <tr><th>FLUX 3.1 Video</th><td class="num">$1.61</td><td>1080p</td><td>A precise shot with a strong look, at the lowest price</td></tr>
-    <tr><th>MiniMax H3</th><td class="num">$3.38 (14.4 s)</td><td>1440p</td><td>A cinematic rough version of the shot, when a close match matters less</td></tr>
-    <tr><th>Kling VIDEO 4.0</th><td class="num check">$3.95</td><td class="check">1080p</td><td>Precision, with a busy, well-populated scene</td></tr>
-    <tr><th>HappyWan</th><td class="num">$5.21 ($5.81 for the flying car)</td><td>1080p</td><td>Following the camera on the first take, and long clips. Shape the guide figure like the subject</td></tr>
-    <tr><th>Seedance 2.5</th><td class="num check">$9.48</td><td class="check">1080p</td><td>Cinematic atmosphere</td></tr>
-  </tbody>
-</table>
-</div>
-<p>Prices are the cost the Runware API returned with each result, recorded on 9 and 10 December 2026. This is one test of one thing: how closely each model follows a drawn movement. Each prompt followed the model's own prompting guide, and these are first runs: more work on a prompt would lift every result. The notes below say what we saw.</p>
-<div class="draft">Two prices rest on one scene each. Kling's $3.95 comes from the forklift take and Seedance's $9.48 from the runner takes. Their other scenes use archive clips with no recorded cost. A fresh take per scene through the API settles both the price and the question of early-access material.
-  <p>To check, from the files: the table gives 1080p for Kling and Seedance, but three of the four Kling takes and three of the four Seedance takes in the players are archive clips whose original files are 1280×720 (each scene's facts table says which).</p></div>
+<p>Draw Control turns the sketch into a guide video. I made two guides and used them to shoot four scenes through Runware. For each scene, I gave five models the same guide and reference images, tailored the prompts and picked one take from each model.</p>
 
-<h2 id="guide1">Example 1: a flying car</h2>
-<p>The subject is a flying car on purpose. The stand-in in the guide is a plane, so a car tests whether a model follows the drawn move with a different shape. The references were built in four steps, with a mix of image models:</p>
-<ol>
-  <li>An environment: a city at night.</li>
-  <li>The car, as a sheet showing every angle, made with GPT Image. It went in as the character reference.</li>
-  <li>The car placed in the environment.</li>
-  <li>That picture re-framed to the camera view of the guide's first frame, to get the perspective. It went in as the first frame, with the environment as the second reference.</li>
-</ol>
-<div class="refs">
-  <figure class="media ref"><img src="media/ref-city.jpg" width="1376" height="768" loading="lazy" alt="A dense city at night with flying cars, a motorway far below and a holographic koi above the rooftops"><figcaption>1. The environment.</figcaption></figure>
-  <figure class="media ref"><img src="media/ref-car-sheet.jpg" width="1376" height="768" loading="lazy" alt="A sheet for a hovering car, the M-88 Spectre Hover, in four views: front three-quarter, side, front and rear"><figcaption>2. The car, every angle.</figcaption></figure>
-  <figure class="media ref"><img src="media/ref-first-frame.jpg" width="1600" height="800" loading="lazy" alt="The hovering car seen from behind, flying down a neon-lit avenue between towers, in the camera view of the guide's first frame"><figcaption>3 and 4. The car in the city, in the guide's first view.</figcaption></figure>
-</div>
-<div class="draft">To check, from the saved requests: in the December runs (FLUX 3.1 Video, MiniMax H3, HappyWan) the two reference images are the car sheet (image 1, the subject) and the re-framed picture (image 2, the setting), with no first frame. Step 4's "first frame" describes the earlier runs.</div>
-<p>The same guide and the same references went to five models: FLUX 3.1 Video, Kling VIDEO 4.0, HappyWan, Seedance 2.5 and MiniMax H3. The first two clips in the player below are the inputs: the drawing played back in Draw Control, and the guide clip it renders, which Draw Control exports as an MP4 together with its audio, its first frame and its beat grid. The five under them are the models. Every clip runs about 14 seconds at 24 fps.</p>
-<p>The shot description is the same for all five models: a subject, a setting and an action. Draw Control adds one line telling the model to take only the motion, the camera path and the pacing from the guide. The prompts for FLUX 3.1 Video, HappyWan and MiniMax H3 also name the images and the video; open "Prompt" under a clip to see the text sent.</p>
-<blockquote class="brief"><p>“an unbranded flying car, sleek and low (the orange figure; white marks its nose), a futuristic city at night, neon signs on tall towers, light rain on empty streets, it flies down the avenue, turns left into a narrow gap between the towers and comes down to land between the buildings”</p></blockquote>
+<h2 id="guide1">The turn between the towers</h2>
+<p>I wanted to stay close behind the car as it banked left, then look straight down as it landed. <strong>Kling VIDEO 4.0</strong> came closest. <strong>Seedance 2.5</strong> gave the most cinematic flight. <strong>FLUX 3.1 Video</strong> kept the taillights in frame through the bank. <strong>MiniMax H3</strong> made the turn, then swung round to face the car.</p>
 </main>
 
-<div class="wide">
+<div class="wide" id="player-guide">
   <figure class="media">
     <div class="stagecard"><div class="player" data-scene="guide" data-role="main" data-base="shortest"></div></div>
-    <figcaption>The drawing and the guide on top, then FLUX 3.1 Video, Kling VIDEO 4.0, HappyWan, Seedance 2.5 and MiniMax H3 following the guide, all on one clock.</figcaption>
+    <figcaption>Watch the camera angle as the car lands.</figcaption>
   </figure>
+  <details class="takes"><summary>Take details and recorded costs</summary>
+    <div class="facts" data-scene="guide" data-rows="take"></div>
+    <p class="note">Costs are as the Runware API returned them. Resolution is the size asked for, or the archived file's. The player shows smaller web copies.</p>
+  </details>
 </div>
 
 <main class="col">
-<div class="facts" data-scene="guide" data-rows="take"></div>
-<p class="note">One take per model: the one chosen for the comparison in the Draw Control gallery. Cost is what the Runware API returned with the take; "not recorded" marks an archive take. Resolution is the size asked for in the saved request or, for an archive take, the size of the original file; the player plays 1280×720 web copies. The written reviews under the clips come from the gallery.</p>
-<div class="draft">Generation time is not recorded. The receipts hold cost only. The one time on record is HappyWan's second flying-car take, which is not in the gallery: 22 minutes 26 seconds from the request to the result, one run, queue included. A "time to result" column needs new takes, timed.</div>
-<div class="draft">No written review yet in the gallery for this scene's HappyWan take.</div>
-
-<h2 id="guide2">Example 2: one guide, three subjects</h2>
-<p>The second example turns the test round: one guide, different subjects. The drawing is a straight run down a street at a steady 4 metres a second, with one small hop on a kick. The camera starts low and close, pulls back alongside as the subject passes behind a row of blocks, then rises to a high view of the whole street. The stand-in is a plain upright figure, so the same guide can carry a person or a vehicle.</p>
-<p>Only the shot description and the references change from subject to subject: a runner in New York, an anime skateboarder and a forklift on a factory floor. Each subject ran on all five models; the player shows one take per model. The guide runs 12 seconds at 24 fps on an 11-second drum and bass loop.</p>
-<h3 id="guide-runner">The runner in New York</h3>
-</main>
-
-<div class="wide">
-  <figure class="media">
-    <div class="stagecard"><div class="player" data-scene="guide-runner" data-role="main" data-base="shortest"></div></div>
-    <figcaption>The guide, then the runner on FLUX 3.1 Video, Kling VIDEO 4.0, HappyWan, Seedance 2.5 and MiniMax H3, all on one clock.</figcaption>
-  </figure>
-</div>
-
-<main class="col">
-<div class="facts" data-scene="guide-runner" data-rows="take"></div>
-<div class="draft">No written review yet in the gallery for this scene's Kling VIDEO 4.0 and HappyWan takes.</div>
-<h3 id="guide-skater">The anime skateboarder</h3>
-</main>
-
-<div class="wide">
-  <figure class="media">
-    <div class="stagecard"><div class="player" data-scene="guide-skater" data-role="main" data-base="shortest"></div></div>
-    <figcaption>The guide, then the skateboarder on FLUX 3.1 Video, Kling VIDEO 4.0, HappyWan, Seedance 2.5 and MiniMax H3, all on one clock.</figcaption>
-  </figure>
-</div>
-
-<main class="col">
-<div class="facts" data-scene="guide-skater" data-rows="take"></div>
-<div class="draft">No written review yet in the gallery for this scene's Kling VIDEO 4.0, Seedance 2.5 and HappyWan takes.</div>
-<h3 id="guide-forklift">The factory forklift</h3>
-</main>
-
-<div class="wide">
-  <figure class="media">
-    <div class="stagecard"><div class="player" data-scene="guide-forklift" data-role="main" data-base="shortest"></div></div>
-    <figcaption>The guide, then the forklift on FLUX 3.1 Video, Kling VIDEO 4.0, HappyWan, Seedance 2.5 and MiniMax H3, all on one clock.</figcaption>
-  </figure>
-</div>
-
-<main class="col">
-<div class="facts" data-scene="guide-forklift" data-rows="take"></div>
-<div class="draft">No written review yet in the gallery for this scene's Seedance 2.5 and HappyWan takes. In all, eight of the twenty comparison takes have none: all four HappyWan takes, Kling on the runner and the skateboarder, Seedance on the skateboarder and the forklift. Radek's verdicts of 10 December can fill them.</div>
-
-<h2 id="guide-take">Our take, model by model</h2>
-<p><strong>FLUX 3.1 Video</strong> is the lowest price in the test, about a sixth of the highest, and it matches Kling for precision. It also has the strongest look of the five. It keeps the frame on the subject: fewer cars on the street, the forklift and its pallet in view across every pillar pass. On the flying car it held the shot on its second try with the final prompt, keeping the taillights in view through the banked turn.</p>
-<p><strong>Kling VIDEO 4.0</strong> is as precise as FLUX and gave the closest match to the drawn movement on the flying car. <span class="unverified">It was right on the first try with the flying car.</span> It fills the scene with what the prompt names: more cars on the street, and a factory floor that opens out in the overhead finish.</p>
-<div class="draft">"First try" for Kling rests on Radek's recollection: the old provider logs are incomplete, so the saved counts are a lower bound.</div>
-<p><strong>HappyWan</strong> followed the camera on the first take in every scene, at about half the price of Seedance per take, and it can run for up to 45 seconds. It follows the guide video closely enough to copy its shape: the guide's stand-in figure is a small aeroplane, and HappyWan gave the flying car wings. A second take with the instruction "use image 1 as it is, no wings, video 1 is for motion only" kept them. <span class="unverified">The other four models treated the guide as motion only and kept the car as drawn.</span></p>
-<div class="draft">Checked on one frame at 10 seconds from each of the other four models' chosen flying-car clips: none shows the guide's wings. Watch the full clips before this sentence is published.</div>
-<p><strong>Tip for HappyWan:</strong> shape the guide figure like your subject. The model reads the figure as part of the reference. That is a limit when the figure is a stand-in, and a feature when you want the guide to set the shape as well as the move.</p>
-<p><strong>Seedance 2.5</strong> is the one for cinematic atmosphere: the most natural flight, extra fog, and an exaggerated kickflip in the anime skateboard scene. <span class="unverified">The flying car and the skateboarder were right on the first try</span>, and the runner took two. It is the highest price in the test.</p>
-<div class="draft">"First try" for Seedance rests on Radek's recollection: the old provider logs are incomplete, so the saved counts are a lower bound.</div>
-<p><strong>MiniMax H3</strong> has the cinematic view and gives a rough version of the shot, with less feel for the physics of the scene. It lands a timed action well, with the skateboarder in the air on the 6.65-second cue, and it follows the drawn camera path loosely: the high factory view arrives after the guide's rise, and the flying car's overhead landing becomes a front view.</p>
-
-<h2 id="usable">What a usable flying-car clip cost</h2>
-<p>The price of one take is half the story; the number of takes is the other half.</p>
-<div class="table-wrap fit">
-<table>
-  <thead><tr><th>Model</th><th>Takes to a usable clip</th><th>Cost of those takes</th></tr></thead>
-  <tbody>
-    <tr><th>Kling VIDEO 4.0</th><td class="check">1</td><td class="num check">$3.95</td></tr>
-    <tr><th>FLUX 3.1 Video</th><td>2 with the final prompt</td><td class="num check">$3.22</td></tr>
-    <tr><th>Seedance 2.5</th><td class="check">1</td><td class="num check">$9.48</td></tr>
-    <tr><th>HappyWan</th><td>2 so far, both with wings from the guide</td><td class="num">$11.62</td></tr>
-    <tr><th>MiniMax H3</th><td>No take kept the path</td><td class="num">$3.64 a take</td></tr>
-  </tbody>
-</table>
-</div>
-<div class="draft">This table needs three checks before it is published:
-  <ul>
-    <li>Kling's and Seedance's flying-car takes are archive clips with no recorded cost, so $3.95 and $9.48 are their prices from other scenes.</li>
-    <li>HappyWan's $11.62 is now recorded: two takes at $5.8083; the second was run on 10 December and kept the wings.</li>
-    <li>FLUX's $3.22 counts the two tries with the final prompt, where all four takes cost $5.92.</li>
-  </ul>
-  <p>Takes tried per chosen clip is known for one case (FLUX on the flying car, four takes); the Kling and Seedance "1" rests on recollection. A cost per usable clip for every model needs the same number of attempts each.</p></div>
-<p>So HappyWan costs about half of Seedance per take, and on this clip Seedance was the cheaper of the two: it was right the first time, and two HappyWan takes have cost more without a clean car yet.</p>
-<p>Every take stays in the gallery with its prompt, including the ones that were set aside, so the choice behind each clip can be checked.</p>
-<h2 id="nowings">Testing the tip: the same guide without wings</h2>
-<p>On 14 December we ran the check. The guide's stand-in got a second shape, the same body and white nose with the wings and the tail fin removed. Nothing else changed: the path, the camera, the timing and the blocks are the same, and the guide with wings, rendered again from the same code, matches the original frame for frame. HappyWan then received the first take's request again with only the guide video swapped.</p>
+<h3 id="nowings">Why did the car grow wings?</h3>
+<p>To fix the HappyWan shot, I added "no wings" to the prompt. The wings stayed.</p>
+<p>For take three, I went back to the original prompt and changed just the guide. I took the wings and tail fin off the plane. This time the car came back without wings.</p>
 <figure class="media ref">
-  <img src="media/nowings-guide.jpg" width="1920" height="540" loading="lazy" alt="Two frames of the Draw Control guide from above: on the left the orange stand-in with two wings and a tail fin, on the right the same orange body with a white nose and no wings">
-  <figcaption>The guide at 9.6 seconds: the stand-in with wings, and the same body without them.</figcaption>
+  <video controls playsinline preload="metadata" poster="media/happywan-wings.jpg" src="https://pub-a43ab278435c48f28b76e8ecc0307ccd.r2.dev/draw-control/takes/happywan-wings.mp4"></video>
+  <figcaption>Pause at 9.6 seconds to compare the silhouettes from above.</figcaption>
 </figure>
-<figure class="media ref">
-  <img src="media/nowings-chase.jpg" width="1920" height="540" loading="lazy" alt="Two frames of the flying car from behind at 4.5 seconds: on the left the car has wings, on the right it has none">
-  <figcaption>HappyWan at 4.5 seconds: the first take, with the winged guide, and the new take, with the wingless one.</figcaption>
-</figure>
-<figure class="media ref">
-  <img src="media/nowings-overhead.jpg" width="1920" height="540" loading="lazy" alt="Two overhead frames of the flying car at 9.6 seconds: on the left the car has wing panels on both sides, on the right it has none">
-  <figcaption>The overhead view at 9.6 seconds, where the wings were widest.</figcaption>
-</figure>
-<p>The car came back without wings. In the five frames compared, from the chase view to the overhead finish, it keeps the shape on the reference sheet, and the camera and the order of shots match the first take. So the wings came from the guide figure, not from the prompt or the reference images. The take cost $5.81 and took 21 minutes 40 seconds, queue included.</p>
-<p>One thing carried over in both takes. The guide's stand-in has a small white ball on its nose, there to show which way it faces. HappyWan put a white dome on the car's nose in the same place, with wings and without. So the model treats the stand-in as the shape of the subject, down to a marker a few pixels wide: anything added to the figure is likely to show up on the subject.</p>
+<p>Look at the nose, though. I'd added a white dot to the guide so I could tell which way it was facing. Both cars ended up with a little white dome in exactly that spot.</p>
 <figure class="media ref">
   <img src="media/nowings-nose.jpg" width="1920" height="360" loading="lazy" alt="Three frames from above at 13 seconds: the orange guide figure with a white ball on its nose, then the flying car with a white dome on its nose in the take with wings and in the take without">
-  <figcaption>At 13 seconds: the guide's white nose marker, and the white dome on the car in the take with wings and in the take without.</figcaption>
+  <figcaption>The guide and both HappyWan takes at 13 seconds.</figcaption>
 </figure>
-<div class="draft">One take, checked on five frames (1.0, 4.5, 7.3, 9.6 and 12.0 s): watch the whole clip before this is published. A guide with no white marker has not been run yet. The tables in this post predate this take: with it HappyWan's flying car stands at three takes and $17.42, the third the first without wings, and the recorded spend becomes $83.64 on 21 priced takes. The clip is not in the Draw Control gallery yet.</div>
-<h2 id="cost">Draw Control: cost, time and tries</h2>
-<section class="cost" aria-labelledby="cost">
-<p class="ct-sub">One drawn shot, five video models. Same drawn camera path, images and music for each model · cost returned by the Runware API, 9 and 10 December · 1080p unless noted</p>
-<div class="ct-grid ct-g3">
-  <div class="ct-tile"><div class="ct-label">Clips in the live gallery, across four scenes</div><div class="ct-value">28</div></div>
-  <div class="ct-tile"><div class="ct-label">Recorded spend on 20 priced takes</div><div class="ct-value">$77.83</div><div class="ct-note">Includes HappyWan's second flying-car take, which is not in the gallery</div></div>
-  <div class="ct-tile"><div class="ct-label">First generation time on record</div><div class="ct-value">22 <small>min</small> 26 <small>s</small></div><div class="ct-note">HappyWan, 14 s at 1080p, one run, queue included</div></div>
-</div>
-<div class="draft">Generation time is not recorded for any other take: the receipts hold cost only.</div>
+<div class="draft" id="nonose">A fourth take, with the white dot taken off the guide and nothing else changed, was sent to HappyWan on 14 December. Its result goes here.</div>
+<p id="cost">Runware charged <strong>$17.42</strong> for those three HappyWan takes and <strong>$5.92</strong> for four FLUX attempts on the same shot. I don't have prices for the archived Kling and Seedance car clips.</p>
 
-<h3>One 14-second take</h3>
-<div class="ct-chart" role="img" aria-label="Cost of one 14-second take: FLUX 3.1 Video 1.61 dollars, MiniMax H3 3.38, Kling VIDEO 4.0 3.95, HappyWan 5.21, Seedance 2.5 9.48">
-  <div class="ct-rows">
-    <div class="ct-name">FLUX 3.1 Video</div>
-    <div class="ct-plot"><div class="ct-bar" tabindex="0" style="width:16.1%"><span class="ct-tip">$1.61 for 14 seconds · the flying car took four takes</span></div><span class="ct-val" style="left:16.1%">$1.61</span></div>
-    <div class="ct-name">MiniMax H3 <small>14.4 s at 1440p</small></div>
-    <div class="ct-plot"><div class="ct-bar" tabindex="0" style="width:33.8%"><span class="ct-tip">$3.38 · the flying-car take was $3.64</span></div><span class="ct-val" style="left:33.8%">$3.38</span></div>
-    <div class="ct-name">Kling VIDEO 4.0</div>
-    <div class="ct-plot"><div class="ct-bar" tabindex="0" style="width:39.5%"><span class="ct-tip">$3.95 · from one scene (forklift); the other three are archive takes</span></div><span class="ct-val" style="left:39.5%">$3.95</span></div>
-    <div class="ct-name">HappyWan</div>
-    <div class="ct-plot"><div class="ct-bar" tabindex="0" style="width:52.1%"><span class="ct-tip">$5.21 · $5.81 for the flying car</span></div><span class="ct-val" style="left:52.1%">$5.21</span></div>
-    <div class="ct-name">Seedance 2.5</div>
-    <div class="ct-plot"><div class="ct-bar" tabindex="0" style="width:94.8%"><span class="ct-tip">$9.48 · from one scene (runner, two takes)</span></div><span class="ct-val" style="left:94.8%">$9.48</span></div>
-  </div>
-  <div class="ct-axis"><span></span><div class="ct-ticks"><span>$0</span><span>$2.50</span><span>$5</span><span>$7.50</span><span>$10</span></div></div>
-</div>
-<div class="draft">Kling's $3.95 and Seedance's $9.48 each rest on one scene (the forklift and the runner). Their other takes are archive clips with no recorded cost.</div>
+<h2 id="guide2">One hop, three scenes</h2>
+<p>For the second guide, I drew a straight path past a row of blocks. The camera pulls back and rises. A plain orange figure hops on the kick drum at <strong>6.65 seconds</strong>.</p>
+<h3 id="guide-runner">The runner</h3>
+<p>In New York, the blocks became shopfronts. <strong>Seedance 2.5</strong> framed the runner between the windows, but the shopfront hid the hop on both takes.</p>
+</main>
 
-<h3>What the flying-car clip cost, take by take</h3>
-<div class="ct-chart" role="img" aria-label="Cost of the flying-car clip. Usable: FLUX 3.1 Video two takes 3.22 dollars, Kling VIDEO 4.0 one take 3.95, Seedance 2.5 one take 9.48. No usable clip yet: MiniMax H3 one take 3.64, HappyWan two takes 11.62">
-  <div class="ct-rows">
-    <div class="ct-grp">● Usable clip</div>
-    <div class="ct-name">FLUX 3.1 Video</div>
-    <div class="ct-plot"><div class="ct-stack" tabindex="0" style="width:20.1%"><i></i><i></i><span class="ct-tip">Two takes at $1.61 with the final prompt · four takes in all cost $5.92</span></div><span class="ct-val" style="left:20.1%">$3.22<small>2 takes</small></span></div>
-    <div class="ct-name">Kling VIDEO 4.0</div>
-    <div class="ct-plot"><div class="ct-stack" tabindex="0" style="width:24.7%"><i></i><span class="ct-tip">Right on the first try · price taken from the forklift scene</span></div><span class="ct-val" style="left:24.7%">$3.95<small>1 take</small></span></div>
-    <div class="ct-name">Seedance 2.5</div>
-    <div class="ct-plot"><div class="ct-stack" tabindex="0" style="width:59.3%"><i></i><span class="ct-tip">Right on the first try · price taken from the runner scene</span></div><span class="ct-val" style="left:59.3%">$9.48<small>1 take</small></span></div>
-    <div class="ct-grp">◐ No usable clip yet</div>
-    <div class="ct-name">MiniMax H3 <small>path not held</small></div>
-    <div class="ct-plot"><div class="ct-stack off" tabindex="0" style="width:22.8%"><i></i><span class="ct-tip">The take did not keep the drawn path</span></div><span class="ct-val" style="left:22.8%">$3.64<small>1 take</small></span></div>
-    <div class="ct-name">HappyWan <small>wings on both takes</small></div>
-    <div class="ct-plot"><div class="ct-stack off" tabindex="0" style="width:72.6%"><i></i><i></i><span class="ct-tip">Two takes at $5.81 · both carry wings copied from the guide figure, the second despite a prompt line against them</span></div><span class="ct-val" style="left:72.6%">$11.62<small>2 takes</small></span></div>
-  </div>
-  <div class="ct-axis"><span></span><div class="ct-ticks"><span>$0</span><span>$4</span><span>$8</span><span>$12</span><span>$16</span></div></div>
-  <p class="ct-caveat">Each segment is one take. HappyWan costs about half of Seedance per take and has cost more for this clip.</p>
+<div class="wide" id="player-guide-runner">
+  <figure class="media">
+    <div class="stagecard"><div class="player" data-scene="guide-runner" data-role="main" data-base="shortest"></div></div>
+    <figcaption>Watch the runner's feet as she passes the windows.</figcaption>
+  </figure>
+  <details class="takes"><summary>Take details and recorded costs</summary>
+    <div class="facts" data-scene="guide-runner" data-rows="take"></div>
+  </details>
 </div>
-<div class="draft">The three checks on the usable-clip table above apply here too: Kling's and Seedance's flying-car takes are archive clips priced from other scenes, and their "first try" rests on Radek's recollection.</div>
 
-<h3>What each model is for, in this test</h3>
-<div class="ct-grid ct-g5">
-  <div class="ct-model"><div class="ct-m">FLUX 3.1 Video</div><div class="ct-for">A precise shot with a strong look, at the lowest price</div><div class="ct-tries">2nd try, final prompt</div></div>
-  <div class="ct-model"><div class="ct-m">Kling VIDEO 4.0</div><div class="ct-for">Precision with a busy scene</div><div class="ct-tries"><span class="unverified">1st try</span></div></div>
-  <div class="ct-model"><div class="ct-m">Seedance 2.5</div><div class="ct-for">Cinematic atmosphere</div><div class="ct-tries"><span class="unverified">1st try on two scenes</span></div></div>
-  <div class="ct-model"><div class="ct-m">HappyWan</div><div class="ct-for">Following the camera, and clips up to 45 s. Shape the guide figure like the subject</div><div class="ct-tries">Camera on 1st try</div></div>
-  <div class="ct-model"><div class="ct-m">MiniMax H3</div><div class="ct-for">A cinematic rough version of the shot</div><div class="ct-tries">Less feel for physics</div></div>
+<main class="col">
+<h3 id="guide-skater">The skateboarder</h3>
+<p>The same hop gave me my favourite shot of the test. Seedance opened tight on the skater's headphones, pulled back as he crouched and turned that little hop into a huge kickflip. I never animated the trick.</p>
+<p>For timing, I'd pick MiniMax H3. The whole board and rider are in the air right on the kick.</p>
+</main>
+
+<div class="wide" id="player-guide-skater">
+  <figure class="media">
+    <div class="stagecard"><div class="player" data-scene="guide-skater" data-role="main" data-base="shortest"></div></div>
+    <figcaption>Compare the height of the jump with the timing of the beat.</figcaption>
+  </figure>
+  <details class="takes"><summary>Take details and recorded costs</summary>
+    <div class="facts" data-scene="guide-skater" data-rows="take"></div>
+  </details>
 </div>
-<p class="ct-caveat">One test of how closely a model follows a drawn movement. Prompts followed each model's guide, and these are first runs.</p>
-</section>
 
-<h2 id="kling">Kling V4.5 Preview against Kling VIDEO 4.0</h2>
-<p>Runware lists the model as Kling 4.5 Preview (<code>klingai:kling-video@4.5-preview</code>), live since 14 December 2026. It makes clips of 3 to 45 seconds with sound, and a 480p draft can be rendered at 1080p; the listed rates are $0.066 a second at 480p and $0.246 a second at 1080p. It takes a prompt and a first frame, a last frame or both.</p>
-<p class="note">From <a href="https://runware.ai/docs/models/klingai-video-4-5-preview">runware.ai/docs/models/klingai-video-4-5-preview</a>, read 14 December 2026. Kling V4.5 Preview is the name Draw Control gives it.</p>
-<p><strong>It does not take the guide.</strong> Sent Draw Control's request in Kling VIDEO 4.0's form, Runware refused it at once and charged nothing: "Parameter 'inputs.referenceImages' is not supported by this model." The model has no input for a guide video or for reference images.</p>
-<p>So these four takes are a different test from the rest of this post. Each was made from one of the scene's two images, the setting, used as a frame, and from the drawn shot written out as a camera move with times. The flying car and the skateboarder start on their setting image. The forklift and the runner end on theirs, because that drawing ends on the wide view those two images show. Kling VIDEO 4.0, beside it, had the guide video and both images.</p>
-<p>Each take was a 480p draft, then the same draft rendered at 1080p. The drafts came back in 82 to 103 seconds and the renders in 2 to 6.5 minutes. The flying car, the forklift and the runner are first tries. The skateboarder is the second: in the first the camera passed through a wall and a fire hydrant dissolved, so the prompt was given a straight path down the alley and told to keep solid things solid.</p>
-<p><strong>Kling V4.5 Preview is really good.</strong> Its clips are more cinematic than Kling VIDEO 4.0's, and for look it is now about on par with Seedance 2.5. The runner is the best of the four, and the best first try.</p>
-<div class="draft">Run on 14 December 2026: one take per scene, and two for the skateboarder. Each was checked on eight to twelve frames, not watched in motion. The comparison is not like for like: one model followed a guide video and the other a written description. Cost is the draft plus the render as Runware returned them; time is from each request to its result, and leaves out the pause between draft and render.</div>
+<main class="col">
+<h3 id="guide-forklift">The forklift</h3>
+<p>On the factory floor, the blocks became pillars. I'd pick FLUX for a product shot. Each time the forklift emerged from behind a pillar, the pallet was still on the forks. Kling gave me a better view of the factory as the camera rose.</p>
+</main>
+
+<div class="wide" id="player-guide-forklift">
+  <figure class="media">
+    <div class="stagecard"><div class="player" data-scene="guide-forklift" data-role="main" data-base="shortest"></div></div>
+    <figcaption>Follow the pallet behind each pillar.</figcaption>
+  </figure>
+  <details class="takes"><summary>Take details and recorded costs</summary>
+    <div class="facts" data-scene="guide-forklift" data-rows="take"></div>
+  </details>
+</div>
+
+<main class="col">
+<h2 id="kling">What changed with Kling V4.5 Preview?</h2>
+<p>I tried all four scenes again. Kling V4.5 Preview couldn't take my guide video through Runware, so I wrote out the camera moves with timestamps. I supplied the opening frame for the car and skater, and the closing frame for the runner and forklift.</p>
+<p>To my eye, <strong>V4.5 looks more cinematic than 4.0 and is about level with Seedance 2.5</strong>. I can't say which version follows a drawing better, since only 4.0 got the guide.</p>
+<p>Each clip was a quick 480p draft, then the same draft rendered at 1080p. Draft and render together took between three and a half and eight minutes and cost $2.95 to $3.44.</p>
+<h3 id="kling-runner">The runner</h3>
+<p>The runner is the best of the four, and it was a first try. She runs the other way, though. My written directions never said left or right, and there was no guide to show it.</p>
+</main>
+
+<div class="wide" style="max-width:1040px" id="player-kling-guide-runner">
+  <figure class="media">
+    <div class="stagecard"><div class="player" data-scene="kling-guide-runner" data-role="main" data-base="shortest"></div></div>
+    <figcaption>V4.5 catches the jump over the puddle around 6.7 seconds.</figcaption>
+  </figure>
+  <details class="takes"><summary>Take details and recorded costs</summary>
+    <div class="facts" data-scene="kling-guide-runner" data-rows="tries"></div>
+  </details>
+</div>
+
+<main class="col">
 <h3 id="kling-guide">The flying car</h3>
 </main>
 
-<div class="wide" style="max-width:1040px">
+<div class="wide" style="max-width:1040px" id="player-kling-guide">
   <figure class="media">
     <div class="stagecard"><div class="player" data-scene="kling-guide" data-role="main" data-base="shortest"></div></div>
-    <figcaption>The guide, Kling VIDEO 4.0's take from the guide, and Kling V4.5 Preview's take from the setting image and a written camera move. It starts on the setting image, pushes in close behind the car, banks between the towers at about 7 seconds and is overhead from about 12 seconds as the car lands.</figcaption>
+    <figcaption>From the chase to the overhead landing.</figcaption>
   </figure>
-  <p class="slot-line"><b>Reserved: a 45-second take.</b> Length is the new model's headline difference (3 to 45 seconds), so one longer take of this scene will sit here. It has not been run, and it cannot follow a guide.</p>
+  <details class="takes"><summary>Take details and recorded costs</summary>
+    <div class="facts" data-scene="kling-guide" data-rows="tries"></div>
+  </details>
 </div>
 
 <main class="col">
-<div class="facts" data-scene="kling-guide" data-rows="tries"></div>
-<h3 id="kling-forklift">The factory forklift</h3>
+<h3 id="kling-skater">The skateboarder</h3>
+<p>The skateboarder took two tries. On the first, the camera went through a wall and a fire hydrant dissolved. I told it to go straight down the alley and keep solid things solid, and it did. The jump now comes around 9 seconds, later than I drew it.</p>
 </main>
 
-<div class="wide" style="max-width:1040px">
-  <figure class="media">
-    <div class="stagecard"><div class="player" data-scene="kling-guide-forklift" data-role="main" data-base="shortest"></div></div>
-    <figcaption>Kling V4.5 Preview opens close on the front wheel, pulls back alongside as a pillar passes in front at about 3.5 seconds, and ends on the wide factory view of its setting image.</figcaption>
-  </figure>
-</div>
-
-<main class="col">
-<div class="facts" data-scene="kling-guide-forklift" data-rows="tries"></div>
-<h3 id="kling-runner">The runner in New York</h3>
-</main>
-
-<div class="wide" style="max-width:1040px">
-  <figure class="media">
-    <div class="stagecard"><div class="player" data-scene="kling-guide-runner" data-role="main" data-base="shortest"></div></div>
-    <figcaption>Kling V4.5 Preview opens close on the trainers, pulls back alongside, has the runner in the air over a puddle at about 6.7 seconds, and ends on the high street view of its setting image. She runs left to right, the opposite way to the drawing: with no guide video, nothing told the model which way to go.</figcaption>
-  </figure>
-</div>
-
-<main class="col">
-<div class="facts" data-scene="kling-guide-runner" data-rows="tries"></div>
-<h3 id="kling-skater">The anime skateboarder</h3>
-</main>
-
-<div class="wide" style="max-width:1040px">
+<div class="wide" style="max-width:1040px" id="player-kling-guide-skater">
   <figure class="media">
     <div class="stagecard"><div class="player" data-scene="kling-guide-skater" data-role="main" data-base="shortest"></div></div>
-    <figcaption>Kling V4.5 Preview, second try: it starts on its setting image, moves straight down the alley and out onto the pavement, drops close on the board, travels alongside past trees and posts, has the skater in the air at about 9 seconds, later than the drawing's 6.6, and ends high over the street.</figcaption>
+    <figcaption>Second try. Watch the walls and the hydrant as the camera leaves the alley.</figcaption>
   </figure>
+  <details class="takes"><summary>Take details and recorded costs</summary>
+    <div class="facts" data-scene="kling-guide-skater" data-rows="tries"></div>
+  </details>
 </div>
 
 <main class="col">
-<div class="facts" data-scene="kling-guide-skater" data-rows="tries"></div>
-<p class="note">Tries counts the takes of that model and scene in the Draw Control gallery, so it is a lower bound. For Kling V4.5 Preview it is the number of drafts made, each rendered at 1080p.</p>
+<h3 id="kling-forklift">The forklift</h3>
+</main>
 
-<h2 id="tools">The tools behind this post</h2>
-<div class="tools">
-  <div class="tool lead">
-    <small>Open source · runs with your own Runware key</small>
-    <b><a href="https://draw-control.pages.dev/">Draw Control</a></b>
-    <p>Draw the subject's path and the camera's path, drop in a track, and get a guide clip the video model follows. It opens with two examples to play with, and it draws, plays and exports the guide before you add a key.</p>
-    <dl>
-      <dt>Live site</dt><dd><a href="https://draw-control.pages.dev/">draw-control.pages.dev</a></dd>
-      <dt>GitHub</dt><dd><a href="https://github.com/koshimazaki/draw-control">github.com/koshimazaki/draw-control</a></dd>
-    </dl>
+<div class="wide" style="max-width:1040px" id="player-kling-guide-forklift">
+  <figure class="media">
+    <div class="stagecard"><div class="player" data-scene="kling-guide-forklift" data-role="main" data-base="shortest"></div></div>
+    <figcaption>From the front wheel to the factory floor.</figcaption>
+  </figure>
+  <details class="takes"><summary>Take details and recorded costs</summary>
+    <div class="facts" data-scene="kling-guide-forklift" data-rows="tries"></div>
+    <p class="note">V4.5 costs and times add the chosen draft and its render, and leave out the pause between them. Tries counts takes in the Draw Control gallery for Kling VIDEO 4.0, and drafts made for V4.5.</p>
+  </details>
 </div>
-  <div class="tool">
-    <small>Open source</small>
-    <b>Model Arena</b>
-    <p>Runs one brief across the models and plays the results on one clock.</p>
-    <dl>
-      <dt>GitHub</dt><dd><a href="https://github.com/koshimazaki/model-arena">github.com/koshimazaki/model-arena</a></dd>
-    </dl>
-</div>
-  </div>
+
+<main class="col">
+<h2 id="next">What I'd draw next time</h2>
+<p>I'd give the car a more accurate silhouette and lose the white dot. I'd leave the skater's jump exactly as I drew it. A pair of wings ruined one shot. A kickflip I hadn't planned made another.</p>
+<p><a href="https://draw-control.pages.dev/">Try Draw Control</a> or <a href="https://draw-control.pages.dev/#gallery">compare the takes in the gallery</a>. You can draw, play and export a guide before adding a Runware API key.</p>
+<p class="note">The longer version of this draft, with the cost tables and the notes on each model, is <a href="draw-control-long.html">here</a>.</p>
 
 <div class="author"><span class="avatar" aria-hidden="true"></span>
   <div><small>Written by</small><b>Radek Rudnicki</b><small class="role">Creative technologist</small></div></div>

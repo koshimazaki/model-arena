@@ -161,6 +161,9 @@ const MODELS = {
       pp.replaceChildren(PLAY()); pp.setAttribute("aria-label", "Play all"); vids.forEach((v) => v.pause());
       cancelAnimationFrame(frame); frame = 0; range.value = lead.currentTime; fill(lead.currentTime);
     });
+    // When the lead clip stops to buffer, the others wait for it; when it runs again they rejoin at its time.
+    lead.addEventListener("waiting", () => { if (!lead.paused) vids.slice(1).forEach((v) => v.pause()); });
+    lead.addEventListener("playing", () => vids.slice(1).forEach((v) => { if (v.paused) { v.currentTime = lead.currentTime; v.play().catch(() => {}); } }));
     lead.addEventListener("timeupdate", () => {
       const x = lead.currentTime; t.textContent = `${clock(x)} / ${clock(end())}`;
       if (lead.paused) { range.value = x; fill(x); }
