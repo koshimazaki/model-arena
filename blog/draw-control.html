@@ -46,7 +46,7 @@
   <li><strong>One guide, five models.</strong> A camera move drawn in Draw Control went, with the same images, music and shot description, to FLUX 3.1 Video, Kling VIDEO 4.0, HappyWan, Seedance 2.5 and MiniMax H3.</li>
   <li><strong>Four scenes.</strong> A flying car, a runner in New York, an anime skateboarder and a factory forklift: one take per model per scene, played on one clock.</li>
   <li><strong>Cost per take.</strong> As the Runware API returned it on 9 and 10 December 2026, with the gaps marked, and what a usable flying-car clip cost in takes.</li>
-  <li><strong>Two follow-ups.</strong> HappyWan on a guide without wings, and Kling V4.5 Preview against Kling VIDEO 4.0. The new model takes no guide video, so its three takes follow a written camera move.</li>
+  <li><strong>Two follow-ups.</strong> HappyWan on a guide without wings, and Kling V4.5 Preview against Kling VIDEO 4.0. The new model takes no guide video, so its four takes follow a written camera move. For look it is about on par with Seedance 2.5.</li>
 </ul>
 
 <h2 id="guide">What Draw Control is</h2>
@@ -199,7 +199,12 @@
   <figcaption>The overhead view at 9.6 seconds, where the wings were widest.</figcaption>
 </figure>
 <p>The car came back without wings. In the five frames compared, from the chase view to the overhead finish, it keeps the shape on the reference sheet, and the camera and the order of shots match the first take. So the wings came from the guide figure, not from the prompt or the reference images. The take cost $5.81 and took 21 minutes 40 seconds, queue included.</p>
-<div class="draft">One take, checked on five frames (1.0, 4.5, 7.3, 9.6 and 12.0 s): watch the whole clip before this is published. The white ball that marks the figure's nose shows as a white dome on the car in both takes. The tables in this post predate this take: with it HappyWan's flying car stands at three takes and $17.42, the third the first without wings, and the recorded spend becomes $83.64 on 21 priced takes. The clip is not in the Draw Control gallery yet.</div>
+<p>One thing carried over in both takes. The guide's stand-in has a small white ball on its nose, there to show which way it faces. HappyWan put a white dome on the car's nose in the same place, with wings and without. So the model treats the stand-in as the shape of the subject, down to a marker a few pixels wide: anything added to the figure is likely to show up on the subject.</p>
+<figure class="media ref">
+  <img src="media/nowings-nose.jpg" width="1920" height="360" loading="lazy" alt="Three frames from above at 13 seconds: the orange guide figure with a white ball on its nose, then the flying car with a white dome on its nose in the take with wings and in the take without">
+  <figcaption>At 13 seconds: the guide's white nose marker, and the white dome on the car in the take with wings and in the take without.</figcaption>
+</figure>
+<div class="draft">One take, checked on five frames (1.0, 4.5, 7.3, 9.6 and 12.0 s): watch the whole clip before this is published. A guide with no white marker has not been run yet. The tables in this post predate this take: with it HappyWan's flying car stands at three takes and $17.42, the third the first without wings, and the recorded spend becomes $83.64 on 21 priced takes. The clip is not in the Draw Control gallery yet.</div>
 <h2 id="cost">Draw Control: cost, time and tries</h2>
 <section class="cost" aria-labelledby="cost">
 <p class="ct-sub">One drawn shot, five video models. Same drawn camera path, images and music for each model · cost returned by the Runware API, 9 and 10 December · 1080p unless noted</p>
@@ -264,8 +269,9 @@
 <p>Runware lists the model as Kling 4.5 Preview (<code>klingai:kling-video@4.5-preview</code>), live since 14 December 2026. It makes clips of 3 to 45 seconds with sound, and a 480p draft can be rendered at 1080p; the listed rates are $0.066 a second at 480p and $0.246 a second at 1080p. It takes a prompt and a first frame, a last frame or both.</p>
 <p class="note">From <a href="https://runware.ai/docs/models/klingai-video-4-5-preview">runware.ai/docs/models/klingai-video-4-5-preview</a>, read 14 December 2026. Kling V4.5 Preview is the name Draw Control gives it.</p>
 <p><strong>It does not take the guide.</strong> Sent Draw Control's request in Kling VIDEO 4.0's form, Runware refused it at once and charged nothing: "Parameter 'inputs.referenceImages' is not supported by this model." The model has no input for a guide video or for reference images.</p>
-<p>So these three takes are a different test from the rest of this post. Each was made from one of the scene's two images, the setting, used as a frame, and from the drawn shot written out as a camera move with times. The flying car starts on its setting image. The forklift and the runner end on theirs, because that drawing ends on the wide view. Kling VIDEO 4.0, beside it, had the guide video and both images.</p>
-<p>Each take was a 480p draft, then the same draft rendered at 1080p. The drafts came back in 82 to 103 seconds and the renders in 2 to 6.5 minutes. All three are first tries.</p>
+<p>So these four takes are a different test from the rest of this post. Each was made from one of the scene's two images, the setting, used as a frame, and from the drawn shot written out as a camera move with times. The flying car and the skateboarder start on their setting image. The forklift and the runner end on theirs, because that drawing ends on the wide view those two images show. Kling VIDEO 4.0, beside it, had the guide video and both images.</p>
+<p>Each take was a 480p draft, then the same draft rendered at 1080p. The drafts came back in 82 to 103 seconds and the renders in 2 to 6.5 minutes. All four are first tries.</p>
+<p><strong>Kling V4.5 Preview is really good.</strong> Its clips are more cinematic than Kling VIDEO 4.0's, and for look it is now about on par with Seedance 2.5.</p>
 <div class="draft">Run on 14 December 2026, one take per scene. Each was checked on eight frames, not watched in motion. The comparison is not like for like: one model followed a guide video and the other a written description. Cost is the draft plus the render as Runware returned them; time is from each request to its result, and leaves out the pause between draft and render.</div>
 <h3 id="kling-guide">The flying car</h3>
 </main>
@@ -304,6 +310,18 @@
 
 <main class="col">
 <div class="facts" data-scene="kling-guide-runner" data-rows="tries"></div>
+<h3 id="kling-skater">The anime skateboarder</h3>
+</main>
+
+<div class="wide" style="max-width:1040px">
+  <figure class="media">
+    <div class="stagecard"><div class="player" data-scene="kling-guide-skater" data-role="main" data-base="shortest"></div></div>
+    <figcaption>Kling V4.5 Preview starts on its setting image, moves through the gap and drops close on the wheels, travels alongside, has the skater in the air at about 7.5 seconds and ends high over the street.</figcaption>
+  </figure>
+</div>
+
+<main class="col">
+<div class="facts" data-scene="kling-guide-skater" data-rows="tries"></div>
 <p class="note">Tries counts the takes of that model and scene in the Draw Control gallery, so it is a lower bound. For Kling V4.5 Preview it is the number of drafts made: one per scene.</p>
 
 <h2 id="tools">The tools behind this post</h2>

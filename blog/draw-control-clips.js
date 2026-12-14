@@ -39,7 +39,7 @@ window.DRAW_CONTROL_CLIPS = [
   {"scene": "guide-forklift", "role": "main", "id": "r2-forklift-minimax-1", "model": "runware-h3", "src": "https://pub-a43ab278435c48f28b76e8ecc0307ccd.r2.dev/draw-control/takes/r2-forklift-minimax-1.mp4", "poster": "media/r2-forklift-minimax-1.jpg", "take": "Round 2 · 1 · 1440p", "res": "2560×1440 (request)", "cost": 3.38, "secs": null, "dur": 14.4, "review": "Keeps the wheel close-up and pillar passes. The high factory view arrives around 11 s, later than the guide’s rise.", "prompt": "an industrial forklift carrying a pallet, yellow and black (the orange figure; white marks its front), a car factory floor, the grey blocks are its steel pillars and machines, car bodies on the line, robot arms, overhead lights, close on its front wheel as it drives along, then alongside it as it passes behind the factory pillars and between the stations, a bump over a floor plate in a gap, then a high view of the whole factory floor\n\nUse the first image for the subject and the second image for the setting. Follow the reference video camera, subject trajectory and timing. Preserve its original embedded music. Hold the final high view for the remaining time."},
 ];
 
-// Kling V4.5 Preview against Kling VIDEO 4.0 (draw-control.html#kling), on three scenes: the guide, the
+// Kling V4.5 Preview against Kling VIDEO 4.0 (draw-control.html#kling), on four scenes: the guide, the
 // Kling VIDEO 4.0 comparison take above, and Kling V4.5 Preview's take of 14 Dec 2026. The new model takes
 // no guide video and no reference images (Runware refused that request), so its takes were made from one
 // frame image and the camera written out with times: a 480p draft, then that draft rendered at 1080p.
@@ -48,8 +48,29 @@ window.DRAW_CONTROL_CLIPS = [
 // tries: for Kling VIDEO 4.0, takes of that scene in the Draw Control gallery (a lower bound).
 (() => {
   const all = window.DRAW_CONTROL_CLIPS;
-  const TRIES = { "guide": "1 in the gallery", "guide-forklift": "2 in the gallery", "guide-runner": "1 in the gallery" };
+  const TRIES = { "guide": "1 in the gallery", "guide-forklift": "2 in the gallery", "guide-runner": "1 in the gallery", "guide-skater": "2 in the gallery" };
   const K45 = {
+   "guide-skater": {
+   "id": "kling45-skater",
+   "src": "https://pub-a43ab278435c48f28b76e8ecc0307ccd.r2.dev/draw-control/takes/kling45-skater.mp4",
+   "poster": "media/kling45-skater.jpg",
+   "take": "First try · 480p draft, then 1080p",
+   "res": "1920×1072 (file)",
+   "cost": 2.952,
+   "secs": 248,
+   "draft": {
+    "cost": 0.588,
+    "secs": 103.2
+   },
+   "render": {
+    "cost": 2.364,
+    "secs": 144.4
+   },
+   "dur": 12,
+   "tries": "1",
+   "mode": "the setting image as first frame, the camera written out with times",
+   "prompt": "Begin exactly at <<<image_1>>> and continue as one unbroken shot, no cuts, in the same anime style: clean outlines, flat colours, cel shading, a soft afternoon sky. An anime-style skateboarder in a loose hoodie and sneakers pushes along an anime city street at one steady speed, past shops and cafés. The camera moves through the gap and drops low, close on the skateboard's wheels and deck as they push along, travelling beside them. At about 3 seconds the camera lifts and pulls back, still travelling alongside, so the skater passes behind the shopfronts and shows through the gaps. At about 6.6 seconds the skater does one ollie in a gap. From about 7.3 seconds the camera rises to a high three-quarter view of the whole street. Keep the skater's face, build and outfit consistent throughout."
+  },
    "guide": {
     "id": "kling45-flyer",
     "src": "https://pub-a43ab278435c48f28b76e8ecc0307ccd.r2.dev/draw-control/takes/kling45-flyer.mp4",
@@ -114,7 +135,7 @@ window.DRAW_CONTROL_CLIPS = [
     "prompt": "One unbroken shot, no cuts, shot on film with visible grain, like a running-shoe advert. A young athletic woman in black running kit and white trainers runs at one steady speed along the pavement of a New York street in the morning, past shops and cafés, yellow cabs on the road. Open low and close on her white trainers striking the pavement, the camera travelling beside her at ankle height. At about 3 seconds the camera lifts to chest height and pulls back, still travelling alongside her, so she passes behind the shopfronts and shows through the gaps. At about 6.6 seconds she makes one quick hop over a puddle in a gap. From about 7.3 seconds the camera rises to a high three-quarter view of the whole street. End exactly on <<<image_1>>>. Keep her face, build and outfit consistent throughout."
    }
   };
-  for (const from of ["guide", "guide-forklift", "guide-runner"]) {
+  for (const from of ["guide", "guide-forklift", "guide-runner", "guide-skater"]) {
     const scene = `kling-${from}`;
     const guide = all.find((c) => c.scene === from && c.model === "draw-control-guide");
     const k4 = all.find((c) => c.scene === from && c.model === "runware-kling-4");
