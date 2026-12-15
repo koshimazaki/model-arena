@@ -50,17 +50,12 @@
 <main class="col">
 <h3 id="nowings">Why did the car grow wings?</h3>
 <p><strong>HappyWan</strong> nailed the turn between the two towers and gave the car a pair of wings. I'd used a little orange plane to show the car where to go. I thought the model would borrow the movement. It borrowed the silhouette, too.</p>
-<p>To fix the shot, I added "no wings" to the prompt. The wings stayed.</p>
-<p>For take three, I went back to the original prompt and changed just the guide. I took the wings and tail fin off the plane. This time the car came back without wings.</p>
+<p>To fix the shot, I added "no wings" to the prompt. The wings stayed. For take three, I went back to the original prompt and changed just the guide. I took the wings and tail fin off the plane. This time the car came back without wings.</p>
 <figure class="media ref">
   <video controls playsinline preload="metadata" poster="media/happywan-wings.jpg" src="https://pub-a43ab278435c48f28b76e8ecc0307ccd.r2.dev/draw-control/takes/happywan-wings.mp4"></video>
   <figcaption>Pause at 9.6 seconds to compare the silhouettes from above.</figcaption>
 </figure>
 <p>Look at the nose, though. I'd added a white dot to the guide so I could tell which way it was facing. Both cars ended up with a little white dome in exactly that spot.</p>
-<figure class="media ref">
-  <img src="media/nowings-nose.jpg" width="1920" height="360" loading="lazy" alt="Three frames from above at 13 seconds: the orange guide figure with a white ball on its nose, then the flying car with a white dome on its nose in the take with wings and in the take without">
-  <figcaption>The guide and both HappyWan takes at 13 seconds.</figcaption>
-</figure>
 <div id="nonose"></div>
 <p>So I took the dot off as well and ran the shot a fourth time, changing nothing else. The dome was gone. The prompt still said "white marks its nose", and the model ignored it. It was copying the shape in the guide, not reading the words.</p>
 <figure class="media ref">
@@ -71,28 +66,26 @@
   <video controls playsinline preload="metadata" poster="media/happywan-flyer-clean.jpg" src="https://pub-a43ab278435c48f28b76e8ecc0307ccd.r2.dev/draw-control/takes/happywan-flyer-clean.mp4"></video>
   <figcaption>HappyWan's fourth take: no wings on the guide, no white dot, and a clean car.</figcaption>
 </figure>
-<p id="cost">Runware charged <strong>$23.23</strong> for the four HappyWan takes and <strong>$5.92</strong> for four FLUX attempts on the same shot. I don't have prices for the archived Kling and Seedance car clips, so the chart borrows them from another scene.</p>
-<section class="cost" aria-label="What the flying-car clip cost, take by take">
-<h3>What the flying-car clip cost, take by take</h3>
-<div class="ct-chart" role="img" aria-label="Cost of the flying-car clip. Usable: FLUX 3.1 Video two takes 3.22 dollars, Kling V4.5 Preview one take 3.44 from a written camera move, Kling VIDEO 4.0 one take 3.95, Seedance 2.5 one take 9.48, HappyWan four takes 23.23. No usable clip yet: MiniMax H3 one take 3.64">
+<h3 id="cost">What the flying car costs</h3>
+<p>I made the mistakes so you don't have to. The solid blocks are what the shot costs when you start from what I learned. The dotted blocks are the takes I spent finding it out.</p>
+<p>HappyWan is the clearest case. It follows the guide so closely that it copies small details, which is a strength once you know it. Shape the guide figure like your subject and leave off anything you don't want to see. With a clean guide, it got the car right in one take.</p>
+<section class="cost" aria-label="What the flying car costs">
+<div class="ct-chart" role="img" aria-label="Cost of the flying-car clip. FLUX 3.1 Video two takes 3.22 dollars, plus 2.70 of testing. Kling V4.5 Preview one take 3.44, from a written camera move. Kling VIDEO 4.0 one take 3.95. HappyWan one take 5.81 with a clean guide, plus 17.42 of testing. Seedance 2.5 one take 9.48">
+  <div class="ct-key"><span><i></i>What you would pay</span><span class="test"><i></i>What my testing added</span></div>
   <div class="ct-rows">
-    <div class="ct-grp">● Usable clip</div>
     <div class="ct-name">FLUX 3.1 Video</div>
-    <div class="ct-plot"><div class="ct-stack" tabindex="0" style="width:10.1%"><i></i><i></i><span class="ct-tip">Two takes at $1.61 with the final prompt · four takes in all cost $5.92</span></div><span class="ct-val" style="left:10.1%">$3.22<small>2 takes</small></span></div>
+    <div class="ct-plot"><div class="ct-stack" tabindex="0" style="width:18.5%"><b style="flex:3.22"><i></i><i></i></b><b class="test" style="flex:2.7"><i></i><i></i></b><span class="ct-tip">Two takes at $1.61 with the final prompt · two earlier attempts cost $2.70</span></div><span class="ct-val" style="left:18.5%">$3.22<small>2 takes <span>+ $2.70 testing</span></small></span></div>
     <div class="ct-name">Kling V4.5 Preview <small>no guide video</small></div>
-    <div class="ct-plot"><div class="ct-stack" tabindex="0" style="width:10.7%"><i></i><span class="ct-tip">First try · a 480p draft at $0.69 and its 1080p render at $2.76 · made from a frame and a written camera move, not the guide</span></div><span class="ct-val" style="left:10.7%">$3.44<small>1 take</small></span></div>
+    <div class="ct-plot"><div class="ct-stack" tabindex="0" style="width:10.8%"><b style="flex:3.44"><i></i></b><span class="ct-tip">First try · a 480p draft at $0.69 and its 1080p render at $2.76 · made from a frame and a written camera move</span></div><span class="ct-val" style="left:10.8%">$3.44<small>1 take</small></span></div>
     <div class="ct-name">Kling VIDEO 4.0</div>
-    <div class="ct-plot"><div class="ct-stack" tabindex="0" style="width:12.4%"><i></i><span class="ct-tip">Right on the first try · price taken from the forklift scene</span></div><span class="ct-val" style="left:12.4%">$3.95<small>1 take</small></span></div>
+    <div class="ct-plot"><div class="ct-stack" tabindex="0" style="width:12.3%"><b style="flex:3.95"><i></i></b><span class="ct-tip">Right on the first try · price taken from the forklift scene</span></div><span class="ct-val" style="left:12.3%">$3.95<small>1 take</small></span></div>
+    <div class="ct-name">HappyWan <small>with a clean guide</small></div>
+    <div class="ct-plot"><div class="ct-stack" tabindex="0" style="width:72.6%"><b style="flex:5.81"><i></i></b><b class="test" style="flex:17.42"><i></i><i></i><i></i></b><span class="ct-tip">One take at $5.81 with no wings and no white dot on the guide · the three takes before it were how I found that out</span></div><span class="ct-val" style="left:72.6%">$5.81<small>1 take <span>+ $17.42 testing</span></small></span></div>
     <div class="ct-name">Seedance 2.5</div>
-    <div class="ct-plot"><div class="ct-stack" tabindex="0" style="width:29.6%"><i></i><span class="ct-tip">Right on the first try · price taken from the runner scene</span></div><span class="ct-val" style="left:29.6%">$9.48<small>1 take</small></span></div>
-    <div class="ct-name">HappyWan <small>fourth take, plain guide</small></div>
-    <div class="ct-plot"><div class="ct-stack" tabindex="0" style="width:72.6%"><i></i><i></i><i></i><i></i><span class="ct-tip">Four takes at $5.81 · the first two carry wings copied from the guide figure · the third has no wings and a white dome on its nose · the fourth, with nothing white on the guide, is clean</span></div><span class="ct-val" style="left:72.6%">$23.23<small>4 takes</small></span></div>
-    <div class="ct-grp">◐ No usable clip yet</div>
-    <div class="ct-name">MiniMax H3 <small>path not held</small></div>
-    <div class="ct-plot"><div class="ct-stack off" tabindex="0" style="width:11.4%"><i></i><span class="ct-tip">The take did not keep the drawn path</span></div><span class="ct-val" style="left:11.4%">$3.64<small>1 take</small></span></div>
+    <div class="ct-plot"><div class="ct-stack" tabindex="0" style="width:29.6%"><b style="flex:9.48"><i></i></b><span class="ct-tip">Right on the first try · price taken from the runner scene</span></div><span class="ct-val" style="left:29.6%">$9.48<small>1 take</small></span></div>
   </div>
   <div class="ct-axis"><span></span><div class="ct-ticks"><span>$0</span><span>$8</span><span>$16</span><span>$24</span><span>$32</span></div></div>
-  <p class="ct-caveat">Each segment is one take. Kling VIDEO 4.0 and Seedance 2.5 are priced from another scene, and their first try is as I remember it. Kling V4.5 Preview had no guide video.</p>
+  <p class="ct-caveat">Each block is one take. I ran the clean HappyWan guide once. MiniMax H3 cost $3.64 for one take, which didn't hold the path. Kling VIDEO 4.0 and Seedance 2.5 are priced from another scene, and their first try is as I remember it.</p>
 </div>
 </section>
 
@@ -146,9 +139,7 @@
 <main class="col">
 <h2 id="kling">What changed with Kling V4.5 Preview?</h2>
 <p>I tried all four scenes again. Kling V4.5 Preview couldn't take my guide video through Runware, so I wrote out the camera moves with timestamps. I supplied the opening frame for the car and skater, and the closing frame for the runner and forklift.</p>
-<p>To my eye, <strong>V4.5 looks more cinematic than 4.0 and is level with Seedance 2.5</strong>, maybe ahead of it on detail and atmosphere. The flying car was a first try, and it is precise as well. V4.5 is at its best with hyper-realistic scenes, and the anime was good too. Overall it feels more creative and less precise.</p>
-<p>I can't say which version follows a drawing better, since only 4.0 got the guide.</p>
-<p>Each clip was a quick 480p draft, then the same draft rendered at 1080p. Draft and render together took between three and a half and eight minutes and cost $2.95 to $3.44.</p>
+<p>To my eye, <strong>V4.5 looks more cinematic than 4.0 and is level with Seedance 2.5</strong>, maybe ahead of it on detail and atmosphere. Overall it feels more creative and less precise. I can't say which version follows a drawing better, since only 4.0 got the guide.</p>
 <h3 id="kling-runner">The runner</h3>
 <p>The runner is the best of the four, and it was a first try. She runs the other way, though. My written directions never said left or right, and there was no guide to show it.</p>
 </main>
@@ -163,9 +154,10 @@
   </details>
 </div>
 
-<main class="col">
+<details class="more" id="kling-more"><summary>See the flying car, the skateboarder and the forklift</summary>
+<div class="col">
 <h3 id="kling-guide">The flying car</h3>
-</main>
+</div>
 
 <div class="wide" style="max-width:1040px" id="player-kling-guide">
   <figure class="media">
@@ -177,10 +169,10 @@
   </details>
 </div>
 
-<main class="col">
+<div class="col">
 <h3 id="kling-skater">The skateboarder</h3>
 <p>The skateboarder took two tries. On the first, the camera went through a wall and a fire hydrant dissolved. I told it to go straight down the alley and keep solid things solid, and it did. The jump now comes around 9 seconds, later than I drew it.</p>
-</main>
+</div>
 
 <div class="wide" style="max-width:1040px" id="player-kling-guide-skater">
   <figure class="media">
@@ -192,9 +184,9 @@
   </details>
 </div>
 
-<main class="col">
+<div class="col">
 <h3 id="kling-forklift">The forklift</h3>
-</main>
+</div>
 
 <div class="wide" style="max-width:1040px" id="player-kling-guide-forklift">
   <figure class="media">
@@ -206,6 +198,7 @@
     <p class="note">V4.5 costs and times add the chosen draft and its render, and leave out the pause between them. Tries counts takes in the Draw Control gallery for Kling VIDEO 4.0, and drafts made for V4.5.</p>
   </details>
 </div>
+</details>
 
 <main class="col">
 <h2 id="next">What I'd draw next time</h2>
@@ -214,7 +207,7 @@
 <p class="note">The longer version of this draft, with the cost tables and the notes on each model, is <a href="draw-control-long.html">here</a>.</p>
 
 <div class="author"><span class="avatar" aria-hidden="true"></span>
-  <div><small>Written by</small><b>Radek Rudnicki</b><small class="role">Creative technologist</small></div></div>
+  <div><small>Written by</small><b>Radek Rudnicki</b><small class="role">Creative engineer</small></div></div>
 </main>
 
 <script>

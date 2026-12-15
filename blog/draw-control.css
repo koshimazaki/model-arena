@@ -71,6 +71,16 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ct-stack { display: flex; gap: 2px; }
 .ct-stack i { display: block; flex: 1; background: var(--dc-bar); }
 .ct-stack i:last-of-type { border-radius: 0 4px 4px 0; }
+.ct-stack b { display: flex; gap: 2px; min-width: 0; }
+.ct-stack .test i, .ct-key .test i { background: radial-gradient(circle, var(--dc-bar) 1.3px, transparent 1.6px) 0 0 / 5px 4.5px; border-radius: 0; }
+.ct-stack:hover .test i, .ct-stack:focus-visible .test i { background: radial-gradient(circle, var(--primary) 1.3px, transparent 1.6px) 0 0 / 5px 4.5px; }
+.ct-key { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-bottom: 16px; font-size: 13px; color: var(--muted-foreground); }
+.ct-key span { display: flex; align-items: center; gap: 8px; }
+.ct-key i { width: 28px; height: 14px; background: var(--dc-bar); border-radius: 0 4px 4px 0; }
+.more { margin: 24px 0; }
+.ct-val small span::before { content: "· "; }
+.more > summary { width: fit-content; margin: 0 auto; padding: 10px 18px; border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer; font-weight: 500; }
+.more > summary:hover { border-color: var(--primary); color: var(--primary); }
 .ct-stack.off i { background: var(--dc-off); }
 .ct-stack:hover i, .ct-stack:focus-visible i { background: var(--primary); }
 .ct-stack.off:hover i, .ct-stack.off:focus-visible i { background: var(--dc-dim); }
@@ -101,6 +111,9 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .ct-name { padding-right: 8px; }
   .ct-val { line-height: 1.1; top: 0; }
   .ct-val small { display: block; margin-left: 0; }
+  .ct-val small span { display: block; }
+  .ct-val small span::before { content: none; }
+  .more > summary { margin: 0 16px; width: auto; }
   .ct-tip { max-width: 220px; white-space: normal; }
 }
 
